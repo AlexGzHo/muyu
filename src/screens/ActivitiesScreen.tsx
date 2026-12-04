@@ -86,8 +86,6 @@ export default function ActivitiesScreen({
         <div style={{ width: '48px' }} aria-hidden="true" />
       </header>
 
-      <ForestMissions pet={pet} level={difficultyLevel} onClaim={onClaimMission} onLaunch={onLaunchActivity} />
-
       {/* Grid de las exactamente 7 actividades canónicas */}
       <div className="activities-grid-container" role="list" aria-label="Catálogo de 7 actividades">
         {ACTIVITIES_CATALOG.map((item) => {
@@ -130,6 +128,8 @@ export default function ActivitiesScreen({
           )
         })}
       </div>
+
+      <ForestMissions pet={pet} level={difficultyLevel} onClaim={onClaimMission} onLaunch={onLaunchActivity} />
 
       <div className="scenery-layer hills-bottom">
         <TropicalHills />

@@ -119,7 +119,7 @@ export default function WelcomeScreen({
               id="monkey"
               stage={pets.monkey?.stage || 'baby'}
               reaction={petReaction.monkey}
-              size={110}
+              size={165}
             />
           </button>
 
@@ -134,7 +134,7 @@ export default function WelcomeScreen({
               id="turtle"
               stage={pets.turtle?.stage || 'baby'}
               reaction={petReaction.turtle}
-              size={105}
+              size={145}
             />
           </button>
 

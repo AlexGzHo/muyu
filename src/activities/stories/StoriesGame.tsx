@@ -3,7 +3,7 @@ import type { ActiveMatch, DifficultyLevel } from '../../game/types'
 import { generateStoriesRound, type StoryCard } from '../../game/activitiesModel'
 import { BackIcon, SoundOnIcon, SparkleIcon, FoodFruitIcon } from '../../components/svg/Icons'
 import { StoryVignette } from '../../components/svg/GameIllustrations'
-import { TropicalHills } from '../../components/svg/Scenery'
+import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
 interface StoriesGameProps {
@@ -507,8 +507,8 @@ export default function StoriesGame({
         </div>
       )}
 
-      <div className="scenery-layer hills-bottom">
-        <TropicalHills />
+      <div className="scenery-layer activity-landscape">
+        <ActivityLandscape kind="stories" />
       </div>
 
       {/* Modal de celebración y resultados */}

@@ -8,7 +8,7 @@ import {
 } from '../../game/activitiesModel'
 import { BackIcon, SoundOnIcon, SparkleIcon, FoodFruitIcon } from '../../components/svg/Icons'
 import { HabitatBackdrop, AnimalBadge } from '../../components/svg/GameIllustrations'
-import { TropicalHills } from '../../components/svg/Scenery'
+import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
 interface HabitatsGameProps {
@@ -420,8 +420,8 @@ export default function HabitatsGame({
         </div>
       )}
 
-      <div className="scenery-layer hills-bottom">
-        <TropicalHills />
+      <div className="scenery-layer activity-landscape">
+        <ActivityLandscape kind="habitats" />
       </div>
 
       {/* Modal de celebración y resultados */}

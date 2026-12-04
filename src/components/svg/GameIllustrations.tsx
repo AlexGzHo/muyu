@@ -29,58 +29,26 @@ export const AppleFruit = ({ size = 60, ...props }: GameSvgProps) => (
 )
 
 export interface BasketCradleProps extends Omit<GameSvgProps, 'target'> {
-  count?: number
-  targetCount?: number
+  count?:number
+  targetCount?:number
+  fruitType?:'mango'|'apple'|'orange'|'strawberry'
 }
-
-export const BasketCradle = ({
-  count = 0,
-  targetCount = 3,
-  size = 200,
-  ...props
-}: BasketCradleProps) => {
-  return (
-    <svg viewBox="0 0 200 160" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Asa */}
-      <path
-        d="M45 80C45 35 65 18 100 18C135 18 155 35 155 80"
-        stroke="#9A7B56"
-        strokeWidth="10"
-        strokeLinecap="round"
-        fill="none"
-      />
-
-      {/* Frutas dentro de la canasta (según count) */}
-      {count >= 1 && <circle cx="70" cy="74" r="18" fill="#E63946" />}
-      {count >= 2 && <circle cx="130" cy="74" r="18" fill="#FFA500" />}
-      {count >= 3 && <circle cx="100" cy="62" r="19" fill="#8AC926" />}
-      {count >= 4 && <circle cx="82" cy="52" r="17" fill="#E63946" />}
-      {count >= 5 && <circle cx="118" cy="52" r="17" fill="#FFA500" />}
-
-      {/* Cuerpo tejido de la canasta */}
-      <path
-        d="M30 78H170L156 142C154.5 149 148 154 140 154H60C52 154 45.5 149 44 142L30 78Z"
-        fill="#D4A373"
-      />
-      <path d="M24 78H176" stroke="#8A633F" strokeWidth="10" strokeLinecap="round" />
-      <path d="M54 82V148M85 82V152M115 82V152M146 82V148" stroke="#BC8A5F" strokeWidth="5" />
-      <path d="M34 112H166" stroke="#BC8A5F" strokeWidth="5" />
-
-      {/* Placa con indicador numérico y puntos */}
-      <rect x="74" y="104" width="52" height="34" rx="10" fill="#FFF8F0" stroke="#8A633F" strokeWidth="3" />
-      <text
-        x="100"
-        y="128"
-        textAnchor="middle"
-        fontFamily="Nunito, sans-serif"
-        fontSize="22"
-        fontWeight="900"
-        fill="#8A633F"
-      >
-        {count}/{targetCount}
-      </text>
-    </svg>
-  )
+export const BasketCradle = ({count=0,targetCount=3,fruitType='mango',size=200,...props}:BasketCradleProps) => {
+  const Fruit=fruitType==='apple'?AppleFruit:fruitType==='orange'?OrangeFruit:fruitType==='strawberry'?StrawberryFruit:MangoFruit
+  const max=Math.min(10,count)
+  const positions=[[48,64],[86,64],[124,64],[67,37],[105,37],[29,37],[145,37],[48,12],[86,12],[124,12]]
+  return <svg viewBox="0 0 220 175" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <ellipse cx="110" cy="166" rx="94" ry="8" fill="#71543d" opacity=".18"/>
+    <path d="M43 89Q35 10 110 10Q185 10 177 89" stroke="#825c3b" strokeWidth="9" strokeLinecap="round"/>
+    <path d="M43 89Q35 10 110 10Q185 10 177 89" stroke="#c29960" strokeWidth="4" strokeLinecap="round"/>
+    <ellipse cx="110" cy="87" rx="91" ry="20" fill="#8c663f" stroke="#745239" strokeWidth="3"/>
+    {Array.from({length:max},(_,i)=>{const [x,y]=positions[i];return <g key={i} transform={`translate(${x} ${y})`}><g className={i===max-1?'muyu-fruit-drop':''}><Fruit size={43}/></g></g>})}
+    <path d="M21 91Q110 112 199 91L179 153Q175 164 160 166H60Q45 163 41 153Z" fill="#c59a62" stroke="#79563c" strokeWidth="3" strokeLinejoin="round"/>
+    <g stroke="#a67c4e" strokeWidth="5" strokeLinecap="round"><path d="M50 105L61 160M83 110L90 165M117 110L115 165M152 105L144 160M178 103L166 154"/><path d="M35 119Q110 140 185 119M42 141Q110 157 178 141"/></g>
+    <path d="M21 91Q110 115 199 91" stroke="#805b3e" strokeWidth="10" strokeLinecap="round"/>
+    <rect x="77" y="118" width="66" height="35" rx="10" fill="#fff4d6" stroke="#805b3e" strokeWidth="2.5"/>
+    <text x="110" y="143" textAnchor="middle" fontFamily="system-ui" fontSize="23" fontWeight="800" fill="#61472e">{count}/{targetCount}</text>
+  </svg>
 }
 
 /* ============================================================
@@ -125,14 +93,13 @@ export const SunTool = ({ size = 80, ...props }: GameSvgProps) => (
   </svg>
 )
 
-export const SeedTool = ({ size = 80, ...props }: GameSvgProps) => (
-  <svg viewBox="0 0 90 90" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-    <rect x="25" y="20" width="40" height="50" rx="8" fill="#E8D5B5" stroke="#BC8A5F" strokeWidth="4" />
-    <path d="M25 35H65" stroke="#BC8A5F" strokeWidth="3" />
-    <ellipse cx="45" cy="50" rx="8" ry="12" fill="#8B5A2B" />
-    <path d="M45 42C47 45 47 55 45 58" stroke="#FFE082" strokeWidth="2" strokeLinecap="round" />
-    <circle cx="36" cy="58" r="3" fill="#D4A373" />
-    <circle cx="54" cy="58" r="3" fill="#D4A373" />
+export const SeedTool = ({size=80,...props}:GameSvgProps) => (
+  <svg viewBox="0 0 90 90" width={size} height={size} xmlns="http://www.w3.org/2000/svg" fill="none" {...props}>
+    <path d="M17 14H73L77 77Q45 87 13 77Z" fill="#e9ca8f" stroke="#8b6945" strokeWidth="3" strokeLinejoin="round"/>
+    <path d="M17 14L23 27H68L73 14" fill="#f5e2b5" stroke="#8b6945" strokeWidth="2"/>
+    <rect x="24" y="36" width="42" height="33" rx="7" fill="#fff2cd"/>
+    <path d="M35 58Q24 43 40 43Q55 52 35 58Z M51 60Q44 45 59 48Q68 59 51 60Z" fill="#8e5f37" stroke="#6d4b32" strokeWidth="2"/>
+    <path d="M35 55L38 47M53 56L57 51" stroke="#d8a864" strokeWidth="2" strokeLinecap="round"/>
   </svg>
 )
 
@@ -163,7 +130,7 @@ export const CareTool = ({ size = 80, ...props }: GameSvgProps) => (
 )
 
 export const PlantPotStage = ({stage=1,size=200,seeded=true,...props}: GameSvgProps & {stage:1|2|3;seeded?:boolean}) => (
-  <svg viewBox="0 0 220 220" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg viewBox={stage===1?(seeded?'0 70 220 150':'0 105 220 115'):stage===2?'0 20 220 200':'0 0 220 220'} width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
     <ellipse cx="110" cy="207" rx="81" ry="8" fill="#395a42" opacity=".17"/>
     <path d="M43 135H177L164 197Q161 204 150 204H70Q59 204 56 197Z" fill="#c47549" stroke="#79533b" strokeWidth="3" strokeLinejoin="round"/>
     <path d="M60 152L70 193Q82 198 96 197L90 150Z" fill="#de9968"/>

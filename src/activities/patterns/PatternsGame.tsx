@@ -3,7 +3,7 @@ import type { ActiveMatch, DifficultyLevel } from '../../game/types'
 import { generatePatternsRound, type PatternSymbol } from '../../game/activitiesModel'
 import { BackIcon, SoundOnIcon, SparkleIcon, FoodFruitIcon, QuestionBadgeIcon } from '../../components/svg/Icons'
 import { PatternTile } from '../../components/svg/GameIllustrations'
-import { TropicalHills } from '../../components/svg/Scenery'
+import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
 const PATTERN_SYMBOL_NAMES_ES: Record<PatternSymbol, string> = {
@@ -378,8 +378,8 @@ export default function PatternsGame({
       )}
 
       {/* Escenario de fondo */}
-      <div className="scenery-layer hills-bottom">
-        <TropicalHills />
+      <div className="scenery-layer activity-landscape">
+        <ActivityLandscape kind="patterns" />
       </div>
 
       {/* Modal de celebración y resultados al completar 3 rondas */}

@@ -13,7 +13,7 @@ import {
   HatDistractor,
   BallDistractor,
 } from '../../components/svg/GameIllustrations'
-import { TropicalHills } from '../../components/svg/Scenery'
+import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
 interface PlantGameProps {
@@ -445,6 +445,7 @@ export default function PlantGame({
                     style={{ touchAction: 'none' }}
                   >
                     {renderToolIcon(item, 70)}
+                    <span className="muyu-tool-label">{TOOL_NAMES_ES[item] || item}</span>
                   </button>
                 )
               })}
@@ -501,8 +502,8 @@ export default function PlantGame({
         </div>
       )}
 
-      <div className="scenery-layer hills-bottom">
-        <TropicalHills />
+      <div className="scenery-layer activity-landscape">
+        <ActivityLandscape kind="plant" />
       </div>
     </main>
   )

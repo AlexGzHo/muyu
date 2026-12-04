@@ -3,7 +3,7 @@ import type { ActiveMatch, DifficultyLevel } from '../../game/types'
 import { generateListeningRound } from '../../game/activitiesModel'
 import { BackIcon, SoundOnIcon, SparkleIcon, FoodFruitIcon } from '../../components/svg/Icons'
 import { ListeningItemIcon, type ListeningItemId } from '../../components/svg/GameIllustrations'
-import { TropicalHills } from '../../components/svg/Scenery'
+import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
 
@@ -289,8 +289,8 @@ export default function ListeningGame({
         </div>
       )}
 
-      <div className="scenery-layer hills-bottom">
-        <TropicalHills />
+      <div className="scenery-layer activity-landscape">
+        <ActivityLandscape kind="listening" />
       </div>
     </main>
   )

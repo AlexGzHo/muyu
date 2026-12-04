@@ -201,3 +201,89 @@ button{font-family:var(--font-title);touch-action:manipulation}
 .screen-container:not(.activity-screen){animation:muyuEnter .18s ease-out}
 @keyframes muyuEnter{from{opacity:.65}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* V4 visual inspection: reduce empty bands, amplify objects, landscape behind board. */
+.activity-landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+.activity-landscape svg{width:100%;height:100%;display:block}
+.activity-screen::before{display:none}
+.activity-screen{gap:clamp(8px,1.6dvh,16px)}
+.game-instruction-banner{margin-bottom:4px}
+.counting-game-play-area,.plant-game-play-area,.listening-game-play-area{justify-content:flex-start;gap:clamp(10px,2dvh,20px);flex:0 0 auto}
+.plant-recipe-steps{margin-top:0;gap:7px}
+.plant-pot-target{width:min(96%,360px);min-height:0;max-height:38dvh;flex:0 0 auto;align-items:center;justify-content:center}
+.plant-pot-target svg{width:100%;height:clamp(150px,35dvh,330px);max-height:38dvh}
+.plant-tools-shelf{background:#f4ebd4;border:1.5px solid #a9ae83;padding:10px 8px}
+.plant-tools-row .tool-option-card{min-width:clamp(68px,23vw,108px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px}
+.plant-tools-row .tool-option-card svg{width:clamp(52px,18vw,80px);height:clamp(52px,18vw,80px)}
+.muyu-tool-label{font-size:clamp(.7rem,3vw,.95rem);font-weight:800;color:#3b513c;line-height:1.15}
+.pattern-road-container,.habitats-zones-row,.story-timeline-slots,.shadows-targets-row{margin:clamp(10px,3dvh,30px) auto 0}
+.pattern-options-container,.unplaced-animals-tray,.story-tray-container,.shadows-pieces-tray{margin:clamp(8px,2dvh,20px) auto 0}
+.pattern-slot{width:clamp(48px,15vw,90px);height:clamp(48px,15vw,90px)}
+.pattern-track{position:relative;background:#d8bc90;border-bottom:6px solid #a5845e;min-height:clamp(100px,18dvh,160px);align-items:center}
+.pattern-track::after{position:absolute;content:"";height:2px;left:10%;right:10%;bottom:10px;background:repeating-linear-gradient(90deg,#a88b5d 0 9px,transparent 9px 16px);pointer-events:none;opacity:.75}
+.habitat-zone-card{padding:6px;min-height:clamp(125px,27dvh,245px);justify-content:center}
+.habitat-backdrop-wrap svg{max-height:clamp(100px,23dvh,200px)}
+.story-timeline-slots .story-slot-card,.shadows-targets-row .shadow-target-card{min-height:clamp(102px,17dvh,150px)}
+.story-tray-row .story-tray-item-btn{min-height:clamp(100px,16dvh,145px)}
+.story-tray-item-btn svg,.slotted-vignette-wrap svg{max-height:clamp(74px,12dvh,110px)}
+.shape-piece-btn svg,.silhouette-wrap svg{width:clamp(64px,21vw,105px);height:auto}
+.listening-game-play-area{width:min(100%,660px);padding:10px 0;gap:10px}
+.listening-options-grid{max-width:480px}
+.listening-option-card{min-height:clamp(126px,24dvh,215px)}
+.listening-speech-bubble-btn{background:transparent;border:none;display:flex;align-items:center;gap:6px;text-align:left;color:#273e35;width:100%;padding:0;min-height:44px}
+.listening-prompt-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.source-fruit-anchor{background:#f5e3b0;padding:5px 24px}
+.source-fruit-anchor svg{width:clamp(75px,24vw,116px)}
+.basket-drop-zone{width:min(100%,360px);max-width:none}
+.basket-drop-zone>svg{max-height:clamp(145px,36dvh,310px)}
+.muyu-fruit-drop{animation:muyuFruitDrop .23s ease-out}
+@keyframes muyuFruitDrop{from{transform:translateY(-18px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.muyu-ambient{animation:muyuAmbient 7s ease-in-out infinite}
+@keyframes muyuAmbient{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-8px);opacity:1}}
+.welcome-content{gap:clamp(8px,2dvh,20px)}
+.welcome-trio-stage{max-width:650px}
+.welcome-pet-avatar{flex:1 1 0}
+.welcome-pet-avatar.monkey-pos{flex:1.25 1 0}
+.welcome-pet-avatar.turtle-pos{transform:none}
+.welcome-pet-avatar svg{height:auto;width:100%;max-height:31dvh}
+.welcome-screen .sun-decoration{display:none}
+.pet-personality{font-weight:600;font-size:.9rem;color:#3d5540;margin:4px 0}
+.pet-selection-card{display:grid;grid-template-columns:minmax(100px,40%) minmax(0,1fr);align-items:center;gap:8px;text-align:left;min-height:130px}
+.pet-card-avatar{width:100%;height:auto;background:transparent;border:none;box-shadow:none}
+.pet-card-avatar svg{width:100%;height:auto;max-height:150px}
+.pet-card-info{width:100%;align-items:flex-start;text-align:left;min-width:0}
+.pet-card-stage-indicator{justify-content:flex-start}
+.catalog-nav-bar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.catalog-nav-bar>div[aria-hidden=true]{display:none}
+.catalog-header-text{min-width:0;text-align:left;align-items:flex-start}
+.catalog-status-tags{flex-wrap:wrap;justify-content:flex-start;gap:5px}
+.activity-card-item{min-height:134px;padding:8px;gap:3px}
+.activity-card-top-row{gap:4px;flex-wrap:wrap}
+.activity-area-tag{font-size:.65rem}
+.activity-card-icon-wrap{padding:0;margin:0;min-height:0}
+.activity-card-title{font-size:.97rem}
+.activity-card-desc{line-height:1.2}
+.activity-card-footer{margin-top:auto}
+.activity-stars-row svg{width:20px;height:20px}
+.muyu-mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.muyu-mission-card{padding:8px}
+.muyu-mission-card h3{font-size:.88rem}
+.muyu-mission-card p,.muyu-mission-footer{font-size:.75rem}
+@media(min-width:760px){.pet-selection-card{display:flex;flex-direction:column;min-height:230px}.pet-card-info{align-items:center;text-align:center}.muyu-mission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.activity-screen{justify-content:flex-start}.activity-screen .plant-game-play-area{max-width:760px}}
+@media(max-height:650px) and (max-width:600px){
+.activity-screen{gap:6px;padding-top:8px}.game-instruction-banner{padding:7px 10px;margin-bottom:0}
+.plant-pot-target svg{height:clamp(130px,29dvh,200px);max-height:30dvh}
+.plant-tools-row .tool-option-card{min-height:58px;padding:5px}
+.plant-tools-row .tool-option-card svg{width:44px;height:44px}
+.plant-tools-shelf{padding:7px 6px}
+.counting-game-play-area,.plant-game-play-area,.listening-game-play-area{gap:6px}
+.basket-drop-zone>svg{max-height:26dvh}
+.source-fruit-anchor svg{width:62px}.btn-verify-action{min-height:46px;padding:6px 12px}
+.pattern-road-container,.habitats-zones-row,.story-timeline-slots,.shadows-targets-row,.pattern-options-container,.unplaced-animals-tray,.story-tray-container,.shadows-pieces-tray{margin:6px auto 0}
+.story-timeline-slots .story-slot-card,.shadows-targets-row .shadow-target-card,.story-tray-row .story-tray-item-btn{min-height:75px}
+.story-tray-item-btn svg,.slotted-vignette-wrap svg{max-height:60px}
+.listening-option-card{min-height:100px}
+.pet-selection-card{min-height:108px}
+.pet-card-avatar svg{max-height:110px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

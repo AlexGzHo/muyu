@@ -113,107 +113,51 @@ export const JungleCanopy = ({ className = '', ...props }: SVGProps<SVGSVGElemen
   </svg>
 )
 
-export const DeepForestBackdrop = ({ className = '', ...props }: SVGProps<SVGSVGElement>) => (
-  <svg
-    viewBox="0 0 1000 800"
-    preserveAspectRatio="xMidYMid slice"
-    width="100%"
-    height="100%"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    {...props}
-  >
-    <defs>
-      <linearGradient id="skyGlow" x1="500" y1="0" x2="500" y2="800" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FFF9EB" />
-        <stop offset="45%" stopColor="#EAF7EC" />
-        <stop offset="100%" stopColor="#D2EED8" />
-      </linearGradient>
-      <linearGradient id="sunRay1" x1="200" y1="0" x2="400" y2="800" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FFEDA6" stopOpacity="0.45" />
-        <stop offset="100%" stopColor="#FFEDA6" stopOpacity="0" />
-      </linearGradient>
-      <linearGradient id="sunRay2" x1="320" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FFE494" stopOpacity="0.35" />
-        <stop offset="100%" stopColor="#FFE494" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-
-    {/* Fondo de cielo con resplandor cálido */}
-    <rect width="1000" height="800" fill="url(#skyGlow)" />
-
-    {/* Rayos de sol suaves entre las copas ("God rays") */}
-    <polygon points="120,0 220,0 480,800 260,800" fill="url(#sunRay1)" />
-    <polygon points="260,0 360,0 720,800 500,800" fill="url(#sunRay2)" />
-
-    {/* Capa 1: Árboles lejanos en bruma (profundidad atmosférica) */}
-    <g opacity="0.42">
-      <circle cx="80" cy="380" r="140" fill="#95D1AD" />
-      <circle cx="220" cy="340" r="160" fill="#88C9A2" />
-      <circle cx="420" cy="360" r="150" fill="#95D1AD" />
-      <circle cx="640" cy="330" r="170" fill="#88C9A2" />
-      <circle cx="840" cy="350" r="150" fill="#95D1AD" />
-      <circle cx="960" cy="370" r="140" fill="#88C9A2" />
-    </g>
-
-    {/* Capa 2: Árboles medios con troncos estilizados y follaje exuberante */}
-    <g opacity="0.75">
-      {/* Troncos intermedios */}
-      <path d="M120 400L130 800H110L120 400Z" fill="#7D5738" opacity="0.6" />
-      <path d="M880 390L895 800H870L880 390Z" fill="#7D5738" opacity="0.6" />
-      <circle cx="120" cy="420" r="110" fill="#5EBC86" />
-      <circle cx="280" cy="460" r="120" fill="#6EC6A0" />
-      <circle cx="740" cy="450" r="125" fill="#6EC6A0" />
-      <circle cx="890" cy="410" r="115" fill="#5EBC86" />
-    </g>
-
-    {/* Capa 3: Vegetación y árboles en primer plano */}
-    <g>
-      {/* Tronco izquierdo de ceiba selvática con enredadera */}
-      <path
-        d="M-20 0C40 260 20 540 -30 800H20C60 540 80 260 30 0H-20Z"
-        fill="#6D4327"
-        opacity="0.85"
-      />
-      {/* Enredadera con hojitas en el tronco izquierdo */}
-      <path d="M5 120C25 180 15 280 35 360C50 420 30 520 45 640" stroke="#489B6E" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <circle cx="20" cy="180" r="6" fill="#85DDAF" />
-      <circle cx="30" cy="300" r="7" fill="#6EC6A0" />
-      <circle cx="38" cy="450" r="8" fill="#FF8C42" />
-
-      {/* Tronco derecho */}
-      <path
-        d="M1020 0C960 280 980 540 1030 800H980C940 540 920 280 970 0H1020Z"
-        fill="#6D4327"
-        opacity="0.85"
-      />
-      <path d="M995 140C975 220 985 320 965 420C950 500 970 600 955 700" stroke="#489B6E" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <circle cx="980" cy="240" r="7" fill="#FF70A6" />
-      <circle cx="965" cy="380" r="6" fill="#FFD166" />
-      <circle cx="960" cy="540" r="8" fill="#85DDAF" />
-    </g>
-
-    {/* Mariposas y luciérnagas mágicas flotantes */}
-    <g opacity="0.85">
-      {/* Mariposa celeste izquierda */}
-      <g transform="translate(180, 260)">
-        <path d="M0 0C-10 -12 -2 -20 8 -8C18 -20 26 -12 16 0C24 6 18 16 8 8C-2 16 -8 6 0 0Z" fill="#4CC9F0" />
-        <circle cx="8" cy="0" r="2" fill="#102538" />
-      </g>
-      {/* Mariposa dorada derecha */}
-      <g transform="translate(760, 240)">
-        <path d="M0 0C-9 -10 -2 -18 7 -7C16 -18 23 -10 14 0C21 5 16 14 7 7C-2 14 -7 5 0 0Z" fill="#FFB703" />
-        <circle cx="7" cy="0" r="1.8" fill="#8B5A2B" />
-      </g>
-      {/* Luciérnagas doradas cálidas */}
-      <circle cx="320" cy="380" r="4.5" fill="#FFF176" opacity="0.9" />
-      <circle cx="320" cy="380" r="9" fill="#FFF176" opacity="0.3" />
-      <circle cx="680" cy="340" r="4" fill="#FFF176" opacity="0.9" />
-      <circle cx="680" cy="340" r="8" fill="#FFF176" opacity="0.3" />
-      <circle cx="480" cy="480" r="3.5" fill="#FFF176" opacity="0.8" />
-      <circle cx="480" cy="480" r="7" fill="#FFF176" opacity="0.25" />
-    </g>
+// Original, restrained picture-book landscapes. Illustration never accepts input.
+export const DeepForestBackdrop = ({ className='', ...props }: SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 420 820" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
+    <rect width="420" height="820" fill="#e5edcb"/>
+    <circle cx="321" cy="175" r="65" fill="#f8dfa1"/>
+    <path d="M0 400Q61 268 143 338Q203 234 278 342Q351 250 420 357V820H0Z" fill="#bdcfa1"/>
+    <path d="M0 457Q75 365 151 435Q234 349 309 411Q370 347 420 408V820H0Z" fill="#99b887"/>
+    <path d="M0 536Q107 473 210 506Q312 453 420 508V820H0Z" fill="#85a775"/>
+    <path d="M190 820Q301 728 242 655Q187 598 216 515Q157 555 177 625Q204 717 78 820Z" fill="#d9c794"/>
+    <path d="M0 0H31Q51 160 31 326Q18 470 51 570L12 618H0Z" fill="#89694a"/>
+    <path d="M420 0H389Q366 190 394 350Q405 490 364 568L407 615H420Z" fill="#89694a"/>
+    <path d="M0 0H420V54Q374 88 333 57Q312 105 254 64Q222 109 177 73Q131 117 104 62Q53 105 0 61Z" fill="#416f50"/>
+    <g fill="#64955c"><path d="M0 115Q72 62 110 133Q47 154 0 115"/><path d="M420 105Q356 51 314 123Q375 157 420 105"/><path d="M0 439Q56 396 78 474Q37 495 0 439"/><path d="M420 432Q360 392 342 472Q384 485 420 432"/></g>
+    <g fill="none" stroke="#567f50" strokeWidth="2"><path d="M0 115L94 132M420 105L326 125M0 439L65 465M420 432L351 465"/></g>
+    <g fill="#527c4f"><path d="M0 788Q12 713 37 735L46 788Q58 712 92 722Q79 771 56 820H0Z"/><path d="M420 786Q402 708 376 738L367 791Q354 710 325 726Q342 782 365 820H420Z"/></g>
+    <g className="muyu-ambient" fill="#f5cc68"><circle cx="57" cy="315" r="3"/><circle cx="360" cy="337" r="3"/><circle cx="82" cy="560" r="3"/><circle cx="334" cy="604" r="3"/></g>
+    <g fill="#b6c888"><ellipse cx="83" cy="651" rx="17" ry="6"/><ellipse cx="312" cy="696" rx="23" ry="7"/><ellipse cx="117" cy="758" rx="10" ry="4"/></g>
   </svg>
 )
-
+const sceneColors = {
+  counting: ['#f5e8c9','#d9d7a5','#c4c995','#819b65'],
+  patterns: ['#f4e7d3','#e6d0aa','#ccb483','#ad9469'],
+  plant: ['#e4edce','#d6dcb1','#b9cd93','#87a76d'],
+  habitats: ['#e1efe2','#cde0b8','#b5cfa7','#79a38c'],
+  listening: ['#f6e9c7','#e4d7a8','#cfcb91','#a4ac70'],
+  stories: ['#eee6ef','#dedbe9','#c3c5da','#9fa7c8'],
+  shadows: ['#e0edf0','#cbdfe0','#adcbd0','#7f9faa']
+} as const
+export const ActivityLandscape = ({kind}: {kind:keyof typeof sceneColors}) => {
+  const [sky,hills,ground,leaf]=sceneColors[kind]
+  return <svg aria-hidden="true" viewBox="0 0 420 820" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="420" height="820" fill={sky}/>
+    <path d="M0 398Q74 310 155 374Q255 305 420 382V820H0Z" fill={hills}/>
+    <path d="M0 582Q130 514 242 563Q350 491 420 553V820H0Z" fill={ground}/>
+    <path d="M0 733Q94 699 192 739Q318 695 420 726V820H0Z" fill={hills}/>
+    <g fill={leaf} opacity=".63">
+      <path d="M0 313Q40 263 66 312Q25 343 0 313Z"/>
+      <path d="M420 305Q371 252 350 304Q387 330 420 305Z"/>
+      <path d="M0 820V690Q29 682 33 748Q66 690 92 713Q73 772 49 820Z"/>
+      <path d="M420 820V686Q391 684 387 748Q353 690 328 712Q350 779 371 820Z"/>
+    </g>
+    <g stroke={leaf} strokeWidth="3" strokeLinecap="round" opacity=".4"><path d="M0 314L49 305M420 305L371 297"/><path d="M24 796L24 727M48 799L75 736M396 796L397 727M371 800L345 736"/></g>
+    {kind==='plant'&&<g fill={leaf} opacity=".6"><path d="M0 614Q40 574 74 603Q46 639 0 632Z"/><path d="M420 600Q383 559 348 593Q373 629 420 625Z"/></g>}
+    {kind==='habitats'&&<path d="M326 582Q384 616 348 684Q319 741 403 820H420V550Z" fill="#9bc8c8" opacity=".7"/>}
+    {kind==='stories'&&<g fill="#f9eac5"><path d="M41 627l5 10 11 3-11 4-5 10-4-10-10-4 10-3Z"/><path d="M376 570l4 8 8 3-8 3-4 8-4-8-8-3 8-3Z"/></g>}
+    <g className="muyu-ambient" fill="#f7d988"><circle cx="39" cy="460" r="3"/><circle cx="381" cy="487" r="3"/><circle cx="83" cy="762" r="3"/></g>
+  </svg>
+}

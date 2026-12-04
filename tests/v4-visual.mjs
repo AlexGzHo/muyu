@@ -31,10 +31,10 @@ try{
     }
     await page.goto(url);await button('Silenciar sonido').click();await snap('welcome')
     await button('Empezar a jugar').click();await snap('select')
-    await button('Elegir Monito').click();await snap('forest')
-    await button(/Colección: ver álbum/).click();await snap('album');await button('Volver al bosque').click()
-    await button(/Tienda del Bosque/).click();await snap('shop');await button('Volver al bosque').click()
-    await button(/Jugar: abrir catálogo/).click();await snap('catalog')
+    await button('Elegir Monito').click();await button(/Jugar: abrir catálogo/).waitFor();await snap('forest')
+    await button(/Colección: ver álbum/).click();await page.locator('.album-screen').waitFor();await snap('album');await button('Volver al bosque').click()
+    await button(/Tienda del Bosque/).click();await page.locator('.shop-screen').waitFor();await snap('shop');await button('Volver al bosque').click()
+    await button(/Jugar: abrir catálogo/).click();await page.locator('.activities-catalog-screen').waitFor();await snap('catalog')
     const cards=page.locator('.activity-card-item')
     for(const [index,id] of ['counting','patterns','plant','habitats','listening','stories','shadows'].entries()){
       await cards.nth(index).click();await button(/Volver al catálogo/).waitFor()

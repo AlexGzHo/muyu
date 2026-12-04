@@ -12,9 +12,9 @@ interface SelectPetScreenProps {
 }
 
 const PET_DATA: Array<{ id: PetId; name: string; color: string; desc: string }> = [
-  { id: 'monkey', name: 'Monito', color: '#FFD7BA', desc: 'Juguetón y curioso' },
-  { id: 'turtle', name: 'Tortuguita', color: '#D8F3DC', desc: 'Tranquila y dulce' },
-  { id: 'toucan', name: 'Tucancito', color: '#BDE0FE', desc: 'Colorido y alegre' },
+  { id: 'monkey', name: 'Monito', color: '#efcfaa', desc: 'Juguetón y curioso' },
+  { id: 'turtle', name: 'Tortuguita', color: '#d3e1ad', desc: 'Tranquila y dulce' },
+  { id: 'toucan', name: 'Tucancito', color: '#c8dce0', desc: 'Colorido y alegre' },
 ]
 
 export default function SelectPetScreen({
@@ -75,6 +75,7 @@ export default function SelectPetScreen({
 
               <div className="pet-card-info">
                 <h3 className="pet-card-name">{item.name}</h3>
+                <p className="pet-personality">{item.desc}</p>
 
                 {/* Indicador pictográfico de etapa actual */}
                 {(() => {

@@ -13,7 +13,7 @@ import {
   StrawberryFruit,
   BasketCradle,
 } from '../../components/svg/GameIllustrations'
-import { TropicalHills } from '../../components/svg/Scenery'
+import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
 interface CountingGameProps {
@@ -397,7 +397,7 @@ export default function CountingGame({
             title="Toca para retirar una fruta si pusiste de más"
             aria-label={`Canasta con ${inBasketCount} de ${currentTarget} frutas`}
           >
-            <BasketCradle count={inBasketCount} targetCount={currentTarget} size={230} />
+            <BasketCradle count={inBasketCount} targetCount={currentTarget} fruitType={roundData.fruitType} size={280} />
             {inBasketCount > 0 && (
               <span className="basket-remove-hint">Toca la canasta para quitar fruta</span>
             )}
@@ -466,8 +466,8 @@ export default function CountingGame({
         </div>
       )}
 
-      <div className="scenery-layer hills-bottom">
-        <TropicalHills />
+      <div className="scenery-layer activity-landscape">
+        <ActivityLandscape kind="counting" />
       </div>
     </main>
   )

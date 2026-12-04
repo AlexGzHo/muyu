@@ -4,6 +4,7 @@
    Preserva intacta la clave V1 y migra de forma segura a V2
    ============================================================ */
 
+import { sanitizeMissionClaims } from './missions.ts'
 import type {
   GameState,
   PetId,
@@ -22,6 +23,7 @@ import {
   calculateGrowthUnitsForStage,
   getPetEarnedMedalIds,
   STAGE_ORDER,
+  ACCESSORIES_CATALOG,
 } from './rules.ts'
 
 export const STORAGE_KEY_V1 = 'muyu_game_save_v1'
@@ -79,6 +81,7 @@ export const createDefaultPet = (id: PetId): PetProgress => {
     medals: [],
     coinsBalance: 0,
     purchasedAccessories: [],
+    claimedMissions: [],
     equippedAccessories: {},
   }
 }
@@ -218,7 +221,8 @@ const sanitizePet = (id: PetId, raw: unknown): PetProgress => {
       if (
         typeof val === 'string' &&
         VALID_ACCESSORY_IDS.includes(val as AccessoryId) &&
-        purchasedAccessories.includes(val as AccessoryId)
+        purchasedAccessories.includes(val as AccessoryId) &&
+        ACCESSORIES_CATALOG.some(item => item.id === val && item.category === cat)
       ) {
         equippedAccessories[cat] = val as AccessoryId
       } else {
@@ -258,6 +262,7 @@ const sanitizePet = (id: PetId, raw: unknown): PetProgress => {
     bestStars,
     coinsBalance,
     purchasedAccessories,
+    claimedMissions: sanitizeMissionClaims(raw.claimedMissions),
     equippedAccessories,
   }
 
@@ -604,19 +609,18 @@ export const loadGameState = (): GameState => {
   }
 }
 
-export const saveGameState = (state: GameState): void => {
+export const saveGameState = (state: GameState): boolean => {
   try {
     localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state))
+    return true
   } catch {
-    // Falla silenciosa si localStorage está bloqueado o lleno; no romper la UX
+    return false
   }
 }
 
 export const clearGameState = (): GameState => {
-  try {
-    localStorage.removeItem(STORAGE_KEY_V2)
-  } catch {
-    // Ignorar error de acceso
-  }
-  return createDefaultGameState()
+  // Mantener V1 como evidencia histórica sin permitir que reaparezca al reiniciar.
+  const fresh = createDefaultGameState()
+  saveGameState(fresh)
+  return fresh
 }

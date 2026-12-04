@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import './styles/global.css'
+import './styles/muyu-v3.css'
+import { claimMission } from './game/missions'
+import { LocalSaveContext } from './components/LocalSavePanel'
 import type {
   ActiveScreen,
   GameState,
@@ -12,7 +15,7 @@ import type {
 import {
   loadGameState,
   saveGameState,
-  clearGameState,
+  createDefaultGameState,
 } from './game/persistence'
 import {
   feedPet,
@@ -47,20 +50,35 @@ import ShadowsGame from './activities/shadows/ShadowsGame'
 function App() {
   const [gameState, setGameState] = useState<GameState>(() => loadGameState())
   const stateRef = useRef<GameState>(gameState)
+  const [saved, setSaved] = useState(true)
   const screen = gameState.currentScreen
 
   // Transición atómica de estado fuera de updaters y fuera de render
   const commitState = (next: GameState) => {
     stateRef.current = next
     setGameState(next)
-    saveGameState(next)
+    setSaved(saveGameState(next))
   }
 
-  // Persistir automáticamente ante cualquier cambio de estado y sincronizar ref
+  // Guardar migraciones al iniciar; cada transición posterior se escribe una sola vez.
   useEffect(() => {
-    stateRef.current = gameState
-    saveGameState(gameState)
-  }, [gameState])
+    setSaved(saveGameState(stateRef.current))
+  }, [])
+
+  const restoreGame = (next: GameState): boolean => {
+    if (!saveGameState(next)) { setSaved(false); return false }
+    soundManager.cancelSpeech()
+    stateRef.current = next
+    setGameState(next)
+    setSaved(true)
+    return true
+  }
+
+  const handleClaimMission = (id: string) => {
+    const current = stateRef.current
+    const result = claimMission(current, current.selectedPetId, id)
+    if (result.success) commitState(result.state)
+  }
 
   // Navegación predecible entre pantallas
   const handleNavigate = (targetScreen: ActiveScreen) => {
@@ -81,7 +99,7 @@ function App() {
   // Selección de mascota (aislamiento de inventario y progreso por mascota)
   const handleSelectPet = (id: PetId) => {
     const switched = switchPet(stateRef.current, id)
-    commitState({ ...switched, currentScreen: 'forest' })
+    commitState({ ...switched, currentScreen: stateRef.current.currentScreen === 'shop' ? 'shop' : 'forest' })
   }
 
   // Alternar sonido cancelando locución en curso al silenciar
@@ -100,9 +118,8 @@ function App() {
 
   // Reiniciar partida desde modal de adultos
   const handleResetGame = () => {
-    const fresh = clearGameState()
-    stateRef.current = fresh
-    setGameState(fresh)
+    soundManager.cancelSpeech()
+    commitState(createDefaultGameState())
   }
 
   // Registro de interacción con la mascota
@@ -206,7 +223,8 @@ function App() {
   )
 
   return (
-    <>
+    <LocalSaveContext.Provider value={{ state: gameState, saved, restore: restoreGame, retry: () => setSaved(saveGameState(stateRef.current)) }}>
+      {!saved && <div className="muyu-save-warning" role="status">El guardado local no está disponible. Abre Ajustes para descargar tu partida.</div>}
       {screen === 'welcome' && (
         <WelcomeScreen
           pets={gameState.pets}
@@ -255,6 +273,7 @@ function App() {
           difficultyLevel={gameState.settings.difficultyLevel || 'initial'}
           bestStars={currentPet.bestStars || gameState.bestStars}
           onLaunchActivity={handleLaunchActivity}
+          onClaimMission={handleClaimMission}
           onBackToForest={() => handleNavigate('forest')}
         />
       )}
@@ -270,6 +289,7 @@ function App() {
 
       {screen === 'shop' && currentPet && (
         <ShopScreen
+          key={gameState.selectedPetId}
           pets={gameState.pets}
           selectedPetId={gameState.selectedPetId}
           soundEnabled={gameState.settings.soundEnabled}
@@ -378,7 +398,7 @@ function App() {
           )}
         </>
       )}
-    </>
+    </LocalSaveContext.Provider>
   )
 }
 

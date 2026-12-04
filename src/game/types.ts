@@ -114,6 +114,7 @@ export interface PetProgress {
   medals?: MedalId[] // Medallas ganadas por esta mascota individual
   coinsBalance?: number // Saldo canjeable de puntos para la Tienda del Bosque (desacoplado de records)
   purchasedAccessories?: AccessoryId[] // Accesorios comprados y disponibles en el ropero
+  claimedMissions?: string[] // Misiones cobradas una sola vez por mascota
   equippedAccessories?: EquippedAccessories // Accesorios actualmente equipados por categoría
 }
 

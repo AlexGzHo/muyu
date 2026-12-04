@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import LocalSavePanel from './LocalSavePanel'
 import type { DifficultyLevel, PetProgress } from '../game/types'
 import { getPedagogicalRecommendation } from '../game/rules'
 import { SoundOnIcon, SoundOffIcon, SparkleIcon, CloseIcon } from './svg/Icons'
@@ -145,6 +146,8 @@ export default function AdultModal({
               {soundEnabled ? <SoundOnIcon size={28} /> : <SoundOffIcon size={28} />}
             </button>
           </div>
+
+          <LocalSavePanel />
 
           {/* Reinicio de progreso con confirmación propia */}
           <div className="setting-row-danger">

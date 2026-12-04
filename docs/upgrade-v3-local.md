@@ -1,0 +1,8 @@
+# Muyu V3 — almacenamiento local
+- Conserva React, TypeScript, Vite, las tres mascotas, 7 actividades, 3 dificultades, 4 etapas, tienda y economía histórica.
+- Añade seis misiones permanentes por mascota, premios en frutas reclamables una sola vez, recomendación de siguiente actividad y respaldo JSON.
+- Mantiene la clave `muyu_game_save_v2` y la migración V1; no incorpora Supabase, cuentas, sincronización ni dependencias.
+- Los respaldos importados pasan por validación y normalización antes de sustituir el estado; se exige confirmación.
+- La tienda conserva su pantalla al cambiar de mascota y limpia el probador.
+- El estado del navegador puede perderse si se borran los datos o cambia el origen web; usar la exportación para trasladarlo.
+- Validar antes de publicar: `npm ci`, `npm test`, `npm run lint`, `npm run build`; probar cambio de mascota, premios, recarga, restauración y reinicio.

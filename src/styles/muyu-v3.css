@@ -1,0 +1,18 @@
+/* Extensión visual V3: utiliza la paleta del bosque y conserva la interfaz original. */
+.muyu-missions { position: relative; z-index: 1; width: min(94%, 1050px); margin: 12px auto; padding: 18px; background: #f7fff4; border: 2px solid #b9e1aa; border-radius: 24px; color: #214735; box-sizing: border-box; }
+.muyu-mission-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.muyu-missions h2,.muyu-save-panel h3 { margin: 0; font-size: 1.25rem; }
+.muyu-missions p,.muyu-save-panel p { margin: 5px 0; font-size: .93rem; line-height: 1.45; }
+.muyu-next-game,.muyu-mission-footer button,.muyu-save-actions button { border: 0; border-radius: 14px; min-height: 44px; padding: 10px 15px; background: #28794d; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.muyu-next-game { width: 100%; margin: 10px 0; }
+.muyu-mission-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 10px; margin-top: 12px; }
+.muyu-mission-card { background: white; padding: 12px; border: 1px solid #d3e8cb; border-radius: 16px; min-width: 0; }
+.muyu-mission-card h3 { font-size: 1rem; margin: 0; }
+.muyu-mission-card progress { width: 100%; height: 12px; accent-color: #50a85a; }
+.muyu-mission-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .85rem; }
+.muyu-mission-footer button:disabled { opacity: .5; cursor: not-allowed; }
+.muyu-save-panel { background: #f7fff4; border: 1px solid #b9e1aa; border-radius: 16px; padding: 12px; color: #214735; margin-block: 12px; }
+.muyu-save-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.muyu-save-warning { position: fixed; z-index: 10000; bottom: 8px; right: 8px; left: 8px; max-width: 600px; margin: auto; background: #fff3cd; color: #553600; padding: 8px 12px; border-radius: 12px; box-shadow: 0 3px 14px #0003; pointer-events: none; font-size: .85rem; }
+.muyu-missions button:focus-visible,.muyu-save-panel button:focus-visible { outline: 3px solid #f1b945; outline-offset: 3px; }
+@media (max-width: 420px) { .muyu-missions { padding: 12px; } .muyu-mission-grid { grid-template-columns: 1fr; } }

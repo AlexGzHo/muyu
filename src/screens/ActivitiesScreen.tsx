@@ -1,3 +1,4 @@
+import ForestMissions from '../components/ForestMissions'
 import type { ActivityId, DifficultyLevel, PetProgress } from '../game/types'
 import { ACTIVITIES_CATALOG, getPetTotalScore } from '../game/rules'
 import {
@@ -18,6 +19,7 @@ interface ActivitiesScreenProps {
   difficultyLevel: DifficultyLevel
   bestStars?: Record<string, number>
   onLaunchActivity: (activityId: ActivityId) => void
+  onClaimMission: (id: string) => void
   onBackToForest: () => void
 }
 
@@ -26,6 +28,7 @@ export default function ActivitiesScreen({
   difficultyLevel,
   bestStars = {},
   onLaunchActivity,
+  onClaimMission,
   onBackToForest,
 }: ActivitiesScreenProps) {
   const petScore = getPetTotalScore(pet)
@@ -82,6 +85,8 @@ export default function ActivitiesScreen({
 
         <div style={{ width: '48px' }} aria-hidden="true" />
       </header>
+
+      <ForestMissions pet={pet} level={difficultyLevel} onClaim={onClaimMission} onLaunch={onLaunchActivity} />
 
       {/* Grid de las exactamente 7 actividades canónicas */}
       <div className="activities-grid-container" role="list" aria-label="Catálogo de 7 actividades">

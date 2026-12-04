@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated neural narrator assets (CI cache and Pages artifact)
+/public/voice/

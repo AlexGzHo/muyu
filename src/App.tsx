@@ -86,11 +86,13 @@ function App() {
 
   // Navegación predecible entre pantallas
   const handleNavigate = (targetScreen: ActiveScreen) => {
+    soundManager.cancelSpeech()
     commitState({ ...stateRef.current, currentScreen: targetScreen })
   }
 
   // Continuar o iniciar desde la portada
   const handleStartFromWelcome = () => {
+    soundManager.cancelSpeech()
     if (hasGameProgress(stateRef.current)) {
       // Si ya hay progreso, continuar directamente al bosque central
       commitState({ ...stateRef.current, currentScreen: 'forest' })

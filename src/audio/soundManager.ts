@@ -1,3 +1,5 @@
+import { voiceGuide } from './voiceGuide'
+
 /* ============================================================
    Muyu: Crece Conmigo — Gestor de Audio y Voz Nativo
    Sin dependencias externas (Web Audio API + SpeechSynthesis)
@@ -104,69 +106,10 @@ class SoundManager {
     }
   }
 
-  // Cancelar locución en curso de forma síncrona
-  public cancelSpeech(): void {
-    try {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
-    } catch {
-      // Silencioso
-    }
-  }
-
-  // Obtiene una voz en español disponible en el sistema si existe
-  public getSpanishVoice(): SpeechSynthesisVoice | null {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
-    try {
-      const voices = window.speechSynthesis.getVoices()
-      return (
-        voices.find(
-          (v) =>
-            v.lang.toLowerCase().startsWith('es') ||
-            v.lang.toLowerCase().includes('spanish')
-        ) || null
-      )
-    } catch {
-      return null
-    }
-  }
-
-  // Verifica si el entorno soporta síntesis de voz
-  public hasVoiceSupport(): boolean {
-    if (typeof window === 'undefined') return false
-    return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'
-  }
-
-  // Verifica si hay voz en español disponible
-  public hasSpanishVoice(): boolean {
-    return this.getSpanishVoice() !== null
-  }
-
-  // Locución en español opcional para niños
-  public speakSpanish(text: string, enabled = true): void {
-    if (!enabled) {
-      this.cancelSpeech()
-      return
-    }
-    try {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-      window.speechSynthesis.cancel()
-
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = 'es-ES'
-      const voice = this.getSpanishVoice()
-      if (voice) {
-        utterance.voice = voice
-      }
-      utterance.rate = 0.9 // Velocidad pausada para edad preescolar
-      utterance.pitch = 1.2 // Tono amable
-
-      window.speechSynthesis.speak(utterance)
-    } catch {
-      // Voz no bloqueante
-    }
-  }
+  public cancelSpeech():void { voiceGuide.cancel() }
+  public getSpanishVoice():SpeechSynthesisVoice|null { return voiceGuide.spanishVoice() }
+  public hasVoiceSupport():boolean { return voiceGuide.supported() }
+  public hasSpanishVoice():boolean { return this.getSpanishVoice()!==null }
+  public speakSpanish(text:string,enabled=true):void { voiceGuide.speak(text,enabled) }
 }
-
-export const soundManager = new SoundManager()
+export const soundManager=new SoundManager()

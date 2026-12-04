@@ -1,13 +1,8 @@
-import { createContext, useContext, useRef, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import type { GameState } from '../game/types'
 import { createBackup, parseBackup } from '../game/backup'
 
-export const LocalSaveContext = createContext<{
-  state: GameState
-  saved: boolean
-  restore: (state: GameState) => boolean
-  retry: () => void
-} | null>(null)
+import { LocalSaveContext } from '../game/localSaveContext'
 
 export default function LocalSavePanel() {
   const context = useContext(LocalSaveContext)

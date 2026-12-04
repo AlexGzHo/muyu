@@ -105,7 +105,7 @@ class CdpSession {
   }
 
   close() {
-    for (const [id, entry] of this.pending.entries()) {
+    for (const entry of this.pending.values()) {
       if (entry.timer) clearTimeout(entry.timer);
       entry.reject(new Error('Sesión cerrada'));
     }

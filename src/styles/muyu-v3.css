@@ -16,3 +16,13 @@
 .muyu-save-warning { position: fixed; z-index: 10000; bottom: 8px; right: 8px; left: 8px; max-width: 600px; margin: auto; background: #fff3cd; color: #553600; padding: 8px 12px; border-radius: 12px; box-shadow: 0 3px 14px #0003; pointer-events: none; font-size: .85rem; }
 .muyu-missions button:focus-visible,.muyu-save-panel button:focus-visible { outline: 3px solid #f1b945; outline-offset: 3px; }
 @media (max-width: 420px) { .muyu-missions { padding: 12px; } .muyu-mission-grid { grid-template-columns: 1fr; } }
+
+/* Mobile-first: áreas cómodas, diálogo desplazable y estado de carga estable. */
+.adult-modal-card { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.muyu-loading { min-height: 75dvh; display: grid; place-items: center; color: #214735; font-weight: 700; padding: 20px; }
+.muyu-missions { flex-shrink: 0; }
+.muyu-mission-card h3 { color: #214735; }
+button:focus-visible, [role="button"]:focus-visible { outline: 3px solid #f1b945; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

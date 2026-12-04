@@ -370,6 +370,9 @@ export default function CountingGame({
               onPointerUp={handlePointerUpFruit}
               onPointerCancel={handlePointerCancel}
               onClick={handleFruitClick}
+              onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleFruitClick() }
+              }}
               role="button"
               tabIndex={0}
               aria-label={`Fruta disponible: ${roundData.fruitType}. Toca o arrastra a la canasta`}
@@ -386,6 +389,9 @@ export default function CountingGame({
               feedback === 'success' ? 'bounce-feedback' : ''
             } ${showHint ? 'basket-hint-pulse' : ''}`}
             onClick={removeFruit}
+            onKeyDown={event => {
+              if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); removeFruit() }
+            }}
             role="button"
             tabIndex={0}
             title="Toca para retirar una fruta si pusiste de más"

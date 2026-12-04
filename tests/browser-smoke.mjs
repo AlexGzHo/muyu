@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { spawn } from 'node:child_process'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' })
+const url = 'http://127.0.0.1:4173'
+let browser
+try {
+  for (let i = 0; i < 100; i++) {
+    try { if ((await fetch(url)).ok) break } catch {}
+    await delay(100)
+  }
+  browser = await chromium.launch({ headless: true })
+  const context = await browser.newContext({ viewport: { width: 360, height: 740 }, reducedMotion: 'reduce', acceptDownloads: true })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  const key = 'muyu_game_save_v2'
+  const read = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)
+  const button = name => page.getByRole('button', { name })
+  await page.goto(url)
+  await button('Silenciar sonido').click()
+  await button('Empezar a jugar').click()
+  await button('Elegir Monito').click()
+  await button(/Jugar: abrir catálogo/).click()
+  await page.getByRole('region', { name: 'Misiones de aprendizaje' }).waitFor()
+  const cards = page.locator('.activity-card-item')
+  assert.equal(await cards.count(), 7)
+  // Navegar por las siete actividades, verificando estado persistente e interfaz.
+  for (const id of ['counting','patterns','plant','habitats','listening','stories','shadows']) {
+    const index = ['counting','patterns','plant','habitats','listening','stories','shadows'].indexOf(id)
+    await cards.nth(index).click()
+    await button(/Volver al catálogo/i).waitFor({ timeout: 10000 })
+    assert.equal((await read()).activeMatch.activityId, id)
+    await button(/Volver al catálogo/i).click()
+    await cards.first().waitFor()
+  }
+  // Completar de verdad las tres rondas de conteo por medio de controles accesibles.
+  await cards.first().click()
+  for (let round = 0; round < 3; round++) {
+    const basket = page.getByRole('button', { name: /Canasta con \d+ de \d+ frutas/ })
+    await basket.waitFor()
+    const label = await basket.getAttribute('aria-label')
+    const match = label.match(/Canasta con (\d+) de (\d+) frutas/)
+    const count = Number(match[2]) - Number(match[1])
+    for (let n = 0; n < count; n++) {
+      await page.getByRole('button', { name: /Fruta disponible/ }).press('Enter')
+    }
+    await button('Comprobar cantidad').click()
+    if (round < 2) {
+      await page.waitForFunction(({ key, round }) => JSON.parse(localStorage.getItem(key)).activeMatch.roundIndex === round, { key, round: round + 1 })
+    }
+  }
+  await button('Volver al bosque con tu mascota').waitFor()
+  const result = await read()
+  assert.equal(result.pets.monkey.foodCount, 1)
+  assert.equal(result.pets.monkey.coinsBalance, 30)
+  await page.reload()
+  await button('Volver al bosque con tu mascota').click()
+  assert.equal((await read()).pets.monkey.foodCount, 1)
+  await button(/Jugar: abrir catálogo/).click()
+  const mission = page.locator('.muyu-mission-card').filter({ hasText: 'Primer paso' })
+  await mission.getByRole('button', { name: 'Recoger' }).click()
+  assert.equal((await read()).pets.monkey.foodCount, 2)
+  assert.equal(await mission.getByRole('button', { name: 'Recoger' }).count(), 0)
+  await button('Volver al bosque').click()
+  await button(/Tienda del Bosque/).click()
+  await button('Comprar Gorrita Naranja por 30 puntos').click()
+  assert.equal((await read()).pets.monkey.coinsBalance, 0)
+  assert.ok((await read()).pets.monkey.purchasedAccessories.includes('orange_cap'))
+  await page.getByRole('tab', { name: 'Vestir a Tortuguita' }).click()
+  assert.equal((await read()).currentScreen, 'shop')
+  assert.equal((await read()).selectedPetId, 'turtle')
+  assert.equal((await read()).pets.turtle.purchasedAccessories.length, 0)
+  await button('Volver al bosque').click()
+  await button('Ajustes para adultos').click()
+  const dl = page.waitForEvent('download')
+  await button('Descargar respaldo').click()
+  assert.equal((await dl).suggestedFilename(), 'muyu-partida.json')
+  await page.keyboard.press('Escape')
+  assert.equal(await page.getByRole('dialog', { name: 'Ajustes para adultos' }).count(), 0)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+  await context.setOffline(true)
+  await page.reload()
+  await button(/Jugar: abrir catálogo/).waitFor()
+  await button(/Jugar: abrir catálogo/).click()
+  await cards.first().click()
+  await button(/Comprobar cantidad/).waitFor()
+  assert.equal((await read()).pets.monkey.purchasedAccessories.length, 1)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
+  assert.deepEqual(errors, [])
+  console.log('Browser smoke: 7 juegos, conteo, recompensas, tienda, respaldo, recarga, teclado y offline OK.')
+} finally {
+  await browser?.close()
+  server.kill()
+}

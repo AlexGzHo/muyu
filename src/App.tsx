@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import './styles/global.css'
 import './styles/muyu-v3.css'
 import { claimMission } from './game/missions'
-import { LocalSaveContext } from './components/LocalSavePanel'
+import { LocalSaveContext } from './game/localSaveContext'
 import type {
   ActiveScreen,
   GameState,
@@ -39,19 +39,20 @@ import ActivitiesScreen from './screens/ActivitiesScreen'
 import AlbumScreen from './screens/AlbumScreen'
 import ShopScreen from './screens/ShopScreen'
 import ResultScreen from './screens/ResultScreen'
-import CountingGame from './activities/counting/CountingGame'
-import PatternsGame from './activities/patterns/PatternsGame'
-import PlantGame from './activities/plant/PlantGame'
-import HabitatsGame from './activities/habitats/HabitatsGame'
-import ListeningGame from './activities/listening/ListeningGame'
-import StoriesGame from './activities/stories/StoriesGame'
-import ShadowsGame from './activities/shadows/ShadowsGame'
+const CountingGame = lazy(() => import('./activities/counting/CountingGame'))
+const PatternsGame = lazy(() => import('./activities/patterns/PatternsGame'))
+const PlantGame = lazy(() => import('./activities/plant/PlantGame'))
+const HabitatsGame = lazy(() => import('./activities/habitats/HabitatsGame'))
+const ListeningGame = lazy(() => import('./activities/listening/ListeningGame'))
+const StoriesGame = lazy(() => import('./activities/stories/StoriesGame'))
+const ShadowsGame = lazy(() => import('./activities/shadows/ShadowsGame'))
 
 function App() {
   const [gameState, setGameState] = useState<GameState>(() => loadGameState())
   const stateRef = useRef<GameState>(gameState)
   const [saved, setSaved] = useState(true)
   const screen = gameState.currentScreen
+  const renderedMatchId = gameState.activeMatch?.id
 
   // Transición atómica de estado fuera de updaters y fuera de render
   const commitState = (next: GameState) => {
@@ -157,7 +158,8 @@ function App() {
   // Actualizar ronda o datos parciales de la partida activa
   const handleUpdateMatchRound = (roundIndex: number, partialData?: Record<string, unknown>) => {
     const current = stateRef.current
-    if (!current.activeMatch) return
+    if (!current.activeMatch || current.activeMatch.id !== renderedMatchId || current.activeMatch.completed) return
+    if (!Number.isInteger(roundIndex) || roundIndex < current.activeMatch.roundIndex || roundIndex > 3) return
     const nextMatch = {
       ...current.activeMatch,
       roundIndex,
@@ -174,6 +176,7 @@ function App() {
 
   // Salir de un minijuego: vuelve al catálogo de actividades
   const handleExitToActivities = () => {
+    soundManager.cancelSpeech()
     commitState({
       ...stateRef.current,
       currentScreen: 'activities',
@@ -183,6 +186,7 @@ function App() {
 
   // Volver al bosque desde el botón BOSQUE de la pantalla de resultados
   const handleExitToForest = () => {
+    soundManager.cancelSpeech()
     commitState(exitMatch(stateRef.current))
   }
 
@@ -312,7 +316,7 @@ function App() {
           onExit={handleExitToForest}
         />
       ) : (
-        <>
+        <Suspense fallback={<main className="muyu-loading" role="status">Preparando tu aventura…</main>}>
           {screen === 'activity-counting' && (
             <CountingGame
               key={gameState.activeMatch?.id ?? 'counting_fallback'}
@@ -396,7 +400,7 @@ function App() {
               onExit={handleExitToActivities}
             />
           )}
-        </>
+        </Suspense>
       )}
     </LocalSaveContext.Provider>
   )

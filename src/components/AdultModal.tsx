@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import LocalSavePanel from './LocalSavePanel'
 import type { DifficultyLevel, PetProgress } from '../game/types'
 import { getPedagogicalRecommendation } from '../game/rules'
@@ -26,6 +26,38 @@ export default function AdultModal({
   onClose,
 }: AdultModalProps) {
   const [confirmReset, setConfirmReset] = useState(false)
+
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef(onClose)
+  useEffect(() => { closeRef.current = onClose }, [onClose])
+  useEffect(() => {
+    if (!isOpen) return
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const previous = document.activeElement
+    const focusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input:not([hidden]):not([disabled]), [tabindex="0"]'
+    )).filter(el => el.getClientRects().length > 0)
+    focusable()[0]?.focus()
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); return }
+      if (event.key !== 'Tab') return
+      const elements = focusable()
+      const first = elements[0]
+      const last = elements[elements.length - 1]
+      if (!first || !last) return
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault(); last.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault(); first.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.removeEventListener('keydown', handleKey)
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus()
+    }
+  }, [isOpen])
 
   if (!isOpen) return null
 
@@ -56,7 +88,7 @@ export default function AdultModal({
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Ajustes para adultos">
-      <div className="modal-card adult-modal-card">
+      <div className="modal-card adult-modal-card" ref={dialogRef}>
         <header className="modal-header">
           <h2 className="modal-title">Zona de Adultos</h2>
           <button

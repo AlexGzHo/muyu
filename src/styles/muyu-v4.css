@@ -192,3 +192,12 @@ button{font-family:var(--font-title);touch-action:manipulation}
 @media(min-width:760px){.shop-stage-grid{grid-template-columns:minmax(250px,340px) minmax(0,1fr)}.forest-action-areas{grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px}.forest-top-bar{display:flex}.forest-top-bar>.forest-pet-selector{max-width:450px}.forest-action-areas .hub-action-card{flex-direction:column;text-align:center}.hub-card-text{align-items:center}.pet-cards-container{grid-template-columns:repeat(3,1fr)}.story-timeline-slots .story-slot-card,.story-tray-row .story-tray-item-btn{flex:1 1 90px}.shadows-targets-row .shadow-target-card{flex:1 1 90px}}
 @media(max-height:650px) and (max-width:600px){.activity-screen{gap:6px}.game-instruction-banner{padding:7px 10px}.plant-pot-target svg{max-height:29dvh}.counting-game-play-area,.plant-game-play-area,.listening-game-play-area{gap:6px}.story-tray-item-btn svg,.slotted-vignette-wrap svg{max-height:68px}.story-timeline-slots .story-slot-card{min-height:60px}.pet-habitat-stage{min-height:160px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Feedback uses an explicit action cue instead of an error penalty in the interface. */
+.screen-container .shake-feedback,.screen-container .option-wiggle,.screen-container .tool-wiggle,.screen-container .animal-wiggle,.screen-container .piece-wiggle{animation:muyuTryAgain .35s ease-out}
+@keyframes muyuTryAgain{0%,100%{filter:none}45%{filter:brightness(1.08)}}
+.activity-screen .bounce-feedback{animation:muyuSuccess .35s ease-out}
+@keyframes muyuSuccess{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.screen-container:not(.activity-screen){animation:muyuEnter .18s ease-out}
+@keyframes muyuEnter{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -437,6 +437,7 @@ export default function StoriesGame({
               className={`story-slot-card ${isSlotActive ? 'story-slot-active' : ''} ${
                 isHighlighted ? 'story-slot-hint-glow' : ''
               } ${feedback === 'retry' ? 'story-slot-shake' : ''}`}
+              data-target={idx}
               onClick={() => handleTapSlot(idx)}
               aria-label={
                 card
@@ -477,6 +478,7 @@ export default function StoriesGame({
                   onPointerMove={handlePointerMove}
                   onPointerUp={(e) => handlePointerUp(card, e)}
                   onPointerCancel={handlePointerCancel}
+                  data-choice={card.id}
                   aria-label={`${card.title}: ${card.description}`}
                   style={{ touchAction: 'none' }}
                 >

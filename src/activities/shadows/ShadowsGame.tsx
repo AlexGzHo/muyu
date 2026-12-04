@@ -376,6 +376,7 @@ export default function ShadowsGame({
               className={`shadow-target-card ${isMatched ? 'shadow-matched' : ''} ${
                 isTargeted ? 'shadow-target-ready' : ''
               } ${isHintTarget ? 'shadow-hint-glow' : ''}`}
+              data-target={shape.id}
               onClick={() => handleTapShadow(shape.id)}
               aria-label={isMatched ? `Silueta de ${shape.name} completada` : `Sombra de ${shape.name}`}
             >
@@ -412,6 +413,7 @@ export default function ShadowsGame({
                   onPointerMove={handlePointerMove}
                   onPointerUp={(e) => handlePointerUp(shape, e)}
                   onPointerCancel={handlePointerCancel}
+                  data-choice={shape.id}
                   aria-label={`Figura ${shape.name}`}
                   style={{ touchAction: 'none' }}
                 >

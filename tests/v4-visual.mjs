@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4174','--strictPort'],{stdio:'inherit'})
 const url='http://127.0.0.1:4174'+(process.env.MUYU_BASE||'/')
 const root='screenshots-v4'
@@ -49,5 +49,15 @@ try{
     assert.deepEqual(errors,[])
     await context.close()
   }
+  // Embed compact visual contact sheets in CI logs for remote inspection, keeping full-resolution PNGs in the artifact.
+  const preview=await browser.newPage({viewport:{width:840,height:1100}})
+  for(const [label,names] of [['menus',['welcome','select','forest','album','shop','catalog']],['games',['counting','patterns','plant','habitats','listening','stories','shadows']]]){
+    const imgs=await Promise.all(names.map(async name=>'<div><p>'+name+'</p><img src="data:image/png;base64,'+(await readFile(root+'/390-'+name+'.png')).toString('base64')+'"></div>'))
+    await preview.setContent('<body style="margin:0;background:#ddd"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+imgs.join('')+'</div><style>p{font: bold 14px sans-serif;margin:4px}img{width:100%;height:480px;object-fit:contain;object-position:top}</style></body>')
+    const buf=await preview.screenshot({type:'jpeg',quality:42,fullPage:true})
+    const data=buf.toString('base64')
+    for(let i=0;i<data.length;i+=6000)console.log('MUYU_PREVIEW '+label+' '+(i/6000)+' '+data.slice(i,i+6000))
+  }
+  await preview.close()
   console.log('V4 screenshots: 6 viewport sizes, 13 screens each; horizontal layout, decorative overlap and huerto tools checks passed.')
 }finally{await browser?.close();server.kill()}

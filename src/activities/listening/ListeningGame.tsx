@@ -241,6 +241,7 @@ export default function ListeningGame({
                     isRetry ? 'listening-card-retry' : ''
                   } ${isTargetHint ? 'listening-card-hinted' : ''}`}
                   onClick={() => handleSelect(optionId)}
+                  data-choice={optionId}
                   aria-label={`Opción ${itemLabel}${isTargetHint ? ' (pista sugerida)' : ''}`}
                 >
                   {isTargetHint && (

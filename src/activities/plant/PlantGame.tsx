@@ -440,6 +440,7 @@ export default function PlantGame({
                     onPointerUp={(e) => handlePointerUp(item, e)}
                     onPointerCancel={handlePointerCancel}
                     disabled={isAlreadyGiven}
+                    data-choice={item}
                     aria-label={`Herramienta ${TOOL_NAMES_ES[item] || item}. ${isAlreadyGiven ? 'Ya aplicada' : 'Toca para aplicar'}`}
                     style={{ touchAction: 'none' }}
                   >

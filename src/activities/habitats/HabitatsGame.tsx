@@ -351,6 +351,7 @@ export default function HabitatsGame({
               }}
               role="button"
               tabIndex={0}
+              data-target={habitat.id}
               aria-label={`Hábitat ${habitat.name}`}
             >
               <div className="habitat-backdrop-wrap">
@@ -390,6 +391,7 @@ export default function HabitatsGame({
                   onPointerMove={handlePointerMove}
                   onPointerUp={(e) => handlePointerUp(animal, e)}
                   onPointerCancel={handlePointerCancel}
+                  data-choice={animal.id}
                   aria-label={`${animal.name}. Toca para seleccionar`}
                   style={{ touchAction: 'none' }}
                 >

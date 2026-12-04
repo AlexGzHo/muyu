@@ -349,6 +349,7 @@ export default function PatternsGame({
                   onPointerMove={handlePointerMove}
                   onPointerUp={(e) => handlePointerUp(opt, e)}
                   onPointerCancel={handlePointerCancel}
+                  data-choice={opt}
                   aria-label={`Seleccionar figura ${PATTERN_SYMBOL_NAMES_ES[opt]}`}
                   style={{ touchAction: 'none' }}
                 >

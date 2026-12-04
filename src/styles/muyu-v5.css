@@ -9,3 +9,6 @@ svg[data-phaser-painted=true]{opacity:0!important}
 .forest-screen .hub-card-title{letter-spacing:.02em}
 .forest-screen .growth-tracker-container{background:#faf1d5ee}
 @media(max-height:650px) and (max-width:600px){.forest-screen .pet-habitat-stage{min-height:170px}.forest-screen .interactive-pet-wrapper .muyu-character{max-height:32dvh}}
+
+/* Stable touch targets: the character and scenery animate, not the controls. */
+button.pulse-gentle,[role=button].pulse-gentle{animation:none!important}

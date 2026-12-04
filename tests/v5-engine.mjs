@@ -17,6 +17,7 @@ try{
     await page.waitForFunction(({scene,min})=>{const h=document.querySelector('.muyu-engine-host');return h?.dataset.engine==='phaser'&&h.dataset.scene===scene&&Number(h.dataset.sprites)>=min},{scene,min})
     assert.equal(await page.locator('.muyu-engine-host canvas').count(),1)
     assert.ok(await page.locator('svg[data-phaser-painted=true]').count()>=min)
+    await page.waitForFunction(()=>{const canvas=document.querySelector('.muyu-engine-host canvas');const ctx=canvas?.getContext('2d');if(!ctx||!canvas)return false;const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>0)return true;return false})
   }
   await page.goto(url)
   await painted('welcome',3)

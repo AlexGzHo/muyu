@@ -177,7 +177,8 @@ class MuyuWorld extends Phaser.Scene {
     if(this.scale.width!==width||this.scale.height!==height)this.scale.resize(width,height)
     const dialog=Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]')).some(el=>el.getClientRects().length>0)
     this.modal=dialog
-    this.host.style.visibility=dialog?'hidden':'visible'
+    const visibility=dialog?'hidden':'visible'
+    if(this.host.style.visibility!==visibility)this.host.style.visibility=visibility
     const active=new Set(Array.from(document.querySelectorAll<SVGSVGElement>(ART)))
     for(const [source,item] of this.records){
       if(!active.has(source)||!source.isConnected){this.remove(item);this.records.delete(source)}
@@ -196,13 +197,14 @@ class MuyuWorld extends Phaser.Scene {
       const box=source.getBoundingClientRect(),alpha=parentOpacity(source)
       const visible=!!item.sprite&&!item.pending&&!dialog&&alpha>0&&box.width>0&&box.height>0&&box.right>0&&box.bottom>0&&box.left<width&&box.top<height
       if(!visible){source.removeAttribute(MARK);item.sprite?.setVisible(false);continue}
-      source.setAttribute(MARK,'true')
+      if(source.getAttribute(MARK)!=='true')source.setAttribute(MARK,'true')
       const sprite=item.sprite!
       const img=this.textures.get(item.keys.base!).getSourceImage() as HTMLImageElement
       const ratio=Math.min(box.width/img.width,box.height/img.height)
       sprite.setVisible(true).setAlpha(alpha).setPosition(box.left+box.width/2,box.top+box.height/2).setDisplaySize(img.width*ratio,img.height*ratio)
     }
-    this.host.dataset.sprites=String(Array.from(this.records.values()).filter(x=>x.sprite?.visible).length)
+    const sprites=String(Array.from(this.records.values()).filter(x=>x.sprite?.visible).length)
+    if(this.host.dataset.sprites!==sprites)this.host.dataset.sprites=sprites
     this.dirty=false
   }
   update(time:number){

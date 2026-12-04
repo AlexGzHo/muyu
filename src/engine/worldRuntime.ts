@@ -136,7 +136,7 @@ class MuyuWorld extends Phaser.Scene {
     for(const key of Object.values(item.keys))if(key&&this.textures.exists(key))this.textures.remove(key)
     item.keys={}
   }
-  private load(item:ArtObject,markup:string){
+  private loadArtwork(item:ArtObject,markup:string){
     const serial=++item.serial,generation=this.generation
     item.markup=markup
     item.pending=true
@@ -191,7 +191,7 @@ class MuyuWorld extends Phaser.Scene {
       }
       if(this.dirty){
         const markup=artwork(source,'base')
-        if(markup!==item.markup)this.load(item,markup)
+        if(markup!==item.markup)this.loadArtwork(item,markup)
       }
       const box=source.getBoundingClientRect(),alpha=parentOpacity(source)
       const visible=!!item.sprite&&!item.pending&&!dialog&&alpha>0&&box.width>0&&box.height>0&&box.right>0&&box.bottom>0&&box.left<width&&box.top<height

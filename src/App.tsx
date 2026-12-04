@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import './styles/global.css'
 import './styles/muyu-v3.css'
 import './styles/muyu-v4.css'
+import './styles/muyu-v5.css'
+import PhaserBridge from './engine/PhaserBridge'
 import { claimMission } from './game/missions'
 import { LocalSaveContext } from './game/localSaveContext'
 import type {
@@ -229,6 +231,7 @@ function App() {
 
   return (
     <LocalSaveContext.Provider value={{ state: gameState, saved, restore: restoreGame, retry: () => setSaved(saveGameState(stateRef.current)) }}>
+      <PhaserBridge screen={screen} />
       {!saved && <div className="muyu-save-warning" role="status">El guardado local no está disponible. Abre Ajustes para descargar tu partida.</div>}
       {screen === 'welcome' && (
         <WelcomeScreen

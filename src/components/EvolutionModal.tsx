@@ -8,7 +8,7 @@ interface EvolutionModalProps {
   petId: PetId
   petName: string
   stage: GrowthStage
-  previousStage: GrowthStage
+  previousStage?: GrowthStage
   onClose: () => void
 }
 
@@ -45,7 +45,7 @@ export default function EvolutionModal({
   petId,
   petName,
   stage,
-  previousStage,
+  previousStage = stage === 'adult' ? 'young' : stage === 'young' ? 'sprout' : 'baby',
   onClose,
 }: EvolutionModalProps) {
   useEffect(() => {

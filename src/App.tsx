@@ -259,6 +259,7 @@ function App() {
 
       {(screen === 'home' || screen === 'forest') && currentPet && (
         <PetHomeScreen
+          key={currentPet.id}
           pet={currentPet}
           pets={gameState.pets}
           selectedPetId={gameState.selectedPetId}

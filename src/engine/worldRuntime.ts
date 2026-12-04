@@ -35,6 +35,7 @@ const viewport = () => ({ width: Math.max(1,window.innerWidth), height: Math.max
 function artwork(source:SVGSVGElement,pose:Pose) {
   const svg=source.cloneNode(true) as SVGSVGElement
   svg.removeAttribute(MARK)
+  svg.removeAttribute('data-rendered-stage')
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg')
   const view=source.viewBox.baseVal
   if(view.width>0&&view.height>0){
@@ -198,6 +199,7 @@ class MuyuWorld extends Phaser.Scene {
       const visible=!!item.sprite&&!item.pending&&!dialog&&alpha>0&&box.width>0&&box.height>0&&box.right>0&&box.bottom>0&&box.left<width&&box.top<height
       if(!visible){source.removeAttribute(MARK);item.sprite?.setVisible(false);continue}
       if(source.getAttribute(MARK)!=='true')source.setAttribute(MARK,'true')
+      if(source.dataset.stage && source.dataset.renderedStage!==source.dataset.stage)source.dataset.renderedStage=source.dataset.stage
       const sprite=item.sprite!
       const img=this.textures.get(item.keys.base!).getSourceImage() as HTMLImageElement
       const ratio=Math.min(box.width/img.width,box.height/img.height)

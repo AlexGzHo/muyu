@@ -12,3 +12,21 @@ svg[data-phaser-painted=true]{opacity:0!important}
 
 /* Stable touch targets: the character and scenery animate, not the controls. */
 button.pulse-gentle,[role=button].pulse-gentle{animation:none!important}
+
+/* Growth is a recognizable life stage, not just a counter. */
+.growth-tracker-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:3px}
+.growth-tracker-pills .stage-pill-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;min-width:0;width:auto;height:auto;border-radius:9px}
+.growth-stage-name{font-size:clamp(.55rem,2.4vw,.78rem);font-weight:800;line-height:1.1;color:#34543a;white-space:nowrap}
+.stage-pill-item.current .growth-stage-name{color:#254632}
+.muyu-age-badge{position:absolute;top:4px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff4d8;border:1px solid #b6ba89;color:#34543a;border-radius:12px;padding:5px 12px;font-weight:800;font-size:.85rem;z-index:4}
+.forest-screen .pet-habitat-stage{padding-top:24px}
+.muyu-evolution-comparison{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);align-items:center;gap:6px;width:100%;max-width:430px;margin:0 auto}
+.muyu-before-stage,.muyu-after-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;color:#37513b;font-weight:800;font-size:.8rem}
+.muyu-before-stage svg,.muyu-after-stage svg{width:100%;height:auto;max-height:27dvh}
+.muyu-after-stage{background:radial-gradient(ellipse,#f8d984 0%,transparent 70%);border-radius:30px}
+.muyu-after-stage svg{position:relative;z-index:1}
+.muyu-evolution-arrow{font-weight:900;font-size:1.5rem;color:#b48535;text-align:center}
+.muyu-after-stage svg{animation:muyuReveal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes muyuReveal{0%{opacity:.25;filter:brightness(1.8)}100%{opacity:1;filter:none}}
+@media(max-width:360px){.growth-tracker-pills .stage-pill-item{padding:4px 1px}.growth-stage-name{font-size:.55rem}.hub-header-stats-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.muyu-after-stage svg{animation:none}}

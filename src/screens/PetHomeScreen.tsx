@@ -88,6 +88,7 @@ export default function PetHomeScreen({
     petId: PetId
     petName: string
     stage: GrowthStage
+    previousStage: GrowthStage
   } | null>(null)
   const [particles, setParticles] = useState<FloatingParticle[]>([])
   const [isAdultModalOpen, setIsAdultModalOpen] = useState(false)
@@ -109,6 +110,7 @@ export default function PetHomeScreen({
   const petContainerRef = useRef<HTMLDivElement>(null)
   const particleIdRef = useRef(0)
   const timersRef = useRef<number[]>([])
+  const feedingRef = useRef(false)
 
   const safeSetTimeout = (fn: () => void, delay: number) => {
     const t = window.setTimeout(fn, delay)
@@ -141,6 +143,7 @@ export default function PetHomeScreen({
 
   // Alimentación: cálculo canónico de evolución usando growthUnits + 3 y calculateStage
   const triggerFeed = (clientX?: number, clientY?: number) => {
+    if (feedingRef.current || evolutionData) return
     if (pet.foodCount <= 0) {
       setFoodFeedback('empty')
       soundManager.playGentleRetry(soundEnabled)
@@ -155,6 +158,7 @@ export default function PetHomeScreen({
 
     const success = onFeedPet()
     if (success) {
+      feedingRef.current = true
       setFoodFeedback('fed')
       setReaction('eating')
       soundManager.playSuccess(soundEnabled)
@@ -168,6 +172,7 @@ export default function PetHomeScreen({
       spawnParticle('sparkle', x + 20, y - 20)
 
       safeSetTimeout(() => {
+        feedingRef.current = false
         setReaction('none')
         setFoodFeedback('idle')
       }, 950)
@@ -178,6 +183,7 @@ export default function PetHomeScreen({
             petId: pet.id,
             petName: pet.name,
             stage: nextStage,
+            previousStage: pet.stage,
           })
         }, 850)
       }
@@ -434,7 +440,8 @@ export default function PetHomeScreen({
                   className={`stage-pill-item ${isActive ? 'active' : ''} ${isCurrent ? 'current' : ''}`}
                   title={`${s.name} (${s.threshold} u)`}
                 >
-                  <SproutStageIcon size={24} active={isActive} />
+                  <SproutStageIcon size={18} active={isActive} />
+                  <span className="growth-stage-name">{s.name}</span>
                 </div>
               )
             })}
@@ -465,7 +472,7 @@ export default function PetHomeScreen({
               {growthProgress.canEvolve
                 ? '¡Alimenta para crecer!'
                 : growthProgress.nextStage
-                  ? 'Alimenta para crecer'
+                  ? `Faltan ${Math.max(0, (growthProgress.nextThreshold ?? 0) - growthProgress.growthUnits)} para crecer`
                   : '¡Compañero Sabio!'}
             </span>
           </div>
@@ -474,6 +481,7 @@ export default function PetHomeScreen({
 
       {/* Mascota protagonista en su hábitat central */}
       <section className="pet-habitat-stage">
+        <div className="muyu-age-badge" role="status">{pet.name} · {STAGES_META[currentStageIndex]?.name}</div>
         <div
           ref={petContainerRef}
           className={`interactive-pet-wrapper ${reaction === 'tap' ? 'bounce-tap' : ''} ${reaction === 'pet' ? 'wiggle-pet' : ''} ${isFoodSelected ? 'pet-awaiting-food' : ''}`}
@@ -619,6 +627,7 @@ export default function PetHomeScreen({
           petId={evolutionData.petId}
           petName={evolutionData.petName}
           stage={evolutionData.stage}
+          previousStage={evolutionData.previousStage}
           onClose={() => setEvolutionData(null)}
         />
       )}

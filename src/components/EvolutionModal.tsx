@@ -8,6 +8,7 @@ interface EvolutionModalProps {
   petId: PetId
   petName: string
   stage: GrowthStage
+  previousStage: GrowthStage
   onClose: () => void
 }
 
@@ -22,20 +23,20 @@ const STAGE_DESCRIPTIONS: Record<PetId, Record<GrowthStage, string>> = {
   monkey: {
     baby: 'Pequeño, tierno y con curiosidad infinita por el bosque.',
     sprout: 'Ágil y juguetón con su colita enérgica en movimiento.',
-    young: '¡Un explorador intrépido con su bandana de aventurero!',
-    adult: 'Fuerte, sabio y coronado como guardián de la selva.',
+    young: '¡Sus brazos son más fuertes y su cola más larga!',
+    adult: '¡Un guardián de la selva, con pelaje más oscuro y grandes brazos!',
   },
   turtle: {
     baby: 'Recién nacida con caparazón suave y mirada dulce.',
     sprout: 'Desarrollando sus primeras placas protectoras.',
     young: 'Navegante de ríos con caparazón geométrico ágil.',
-    adult: 'Serena y majestuosa con su flor de loto florecida.',
+    adult: '¡Su caparazón tiene nuevas placas y dibujos dorados!',
   },
   toucan: {
     baby: 'Polluelo redondito con piquito tierno y plumón suave.',
     sprout: 'Iniciando el vuelo con pico de doble tono tropical.',
     young: 'Explorador de las copas con pico tricolor y alas vivaces.',
-    adult: 'El rey del dosel con su pico aserrado y cresta dorada.',
+    adult: '¡Sus alas, pico tricolor y cresta han crecido!',
   },
 }
 
@@ -44,6 +45,7 @@ export default function EvolutionModal({
   petId,
   petName,
   stage,
+  previousStage,
   onClose,
 }: EvolutionModalProps) {
   useEffect(() => {
@@ -83,15 +85,17 @@ export default function EvolutionModal({
         </p>
 
         {/* Mascota en gran formato con aura de luz */}
-        <div className="evolution-pet-wrap">
-          <div className="evolution-sparks-bg" aria-hidden="true" />
-          <PetRenderer
-            id={petId}
-            stage={stage}
-            reaction="happy"
-            size={220}
-            className="evolution-pet-avatar"
-          />
+        <div className="muyu-evolution-comparison">
+          <div className="muyu-before-stage">
+            <PetRenderer id={petId} stage={previousStage} size={140}/>
+            <span>Antes · {STAGE_NAMES[previousStage]}</span>
+          </div>
+          <span className="muyu-evolution-arrow" aria-hidden="true">→</span>
+          <div className="muyu-after-stage">
+            <div className="evolution-sparks-bg" aria-hidden="true"/>
+            <PetRenderer id={petId} stage={stage} reaction="happy" size={220} className="evolution-pet-avatar"/>
+            <span>¡Ahora! · {stageLabel}</span>
+          </div>
         </div>
 
         <p className="evolution-bio-text">{stageDescription}</p>

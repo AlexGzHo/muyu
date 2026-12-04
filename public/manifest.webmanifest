@@ -1,17 +1,17 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Muyu: Crece Conmigo",
   "short_name": "Muyu",
   "lang": "es",
   "description": "Aprende y crece junto a tu mascota del bosque.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f7fff4",
   "theme_color": "#28794d",
   "icons": [
     {
-      "src": "/muyu-icon.svg",
+      "src": "./muyu-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

@@ -71,7 +71,7 @@ const CharacterIllustration = ({
       {/* 2. Cuerpo del personaje con animación por código CSS */}
       <g className={`pet-body-group ${isHappy ? 'anim-happy' : ''} ${isPetting ? 'anim-petting' : ''} ${isEating ? 'anim-eating' : ''}`}>
         <image
-          href={`/pets/${id}/${stage}.png`}
+          href={`${import.meta.env.BASE_URL}pets/${id}/${stage}.png`}
           x="10"
           y="10"
           width="180"

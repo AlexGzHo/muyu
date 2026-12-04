@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' })
-const url = 'http://127.0.0.1:4173'
+const url = 'http://127.0.0.1:4173' + (process.env.MUYU_BASE || '/')
 let browser
 try {
   for (let i = 0; i < 100; i++) {
@@ -20,6 +20,16 @@ try {
   const read = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)
   const button = name => page.getByRole('button', { name })
   await page.goto(url)
+  const petImage = page.locator('svg image').first()
+  await petImage.waitFor()
+  const href = await petImage.getAttribute('href')
+  assert.ok(href)
+  const petResponse = await context.request.get(new URL(href, url).href)
+  assert.ok(petResponse.ok())
+  assert.match(petResponse.headers()['content-type'] ?? '', /image\/png/)
+  const manifestResponse = await context.request.get(new URL('manifest.webmanifest', url).href)
+  assert.ok(manifestResponse.ok())
+  assert.equal((await manifestResponse.json()).scope, './')
   await button('Silenciar sonido').click()
   await button('Empezar a jugar').click()
   await button('Elegir Monito').click()

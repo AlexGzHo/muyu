@@ -12,3 +12,6 @@
 - Ajustes con foco de teclado, cierre con Escape, desplazamiento en móvil; conteo por teclado y respeto de movimiento reducido.
 - Manifest y service worker generado al compilar, con caché versionada de los recursos del juego. El progreso permanece en localStorage. El primer acceso y la preparación offline requieren conexión. La voz del sistema depende del dispositivo.
 - CI incluye pruebas en Chromium a 360 px: recorrido de siete actividades, finalización de conteo, recompensa única, tienda, cambio de mascota, descarga, recarga y acceso offline.
+
+## GitHub Pages
+La aplicación admite rutas bajo /muyu/ mediante MUYU_BASE. El workflow Publish Muyu to GitHub Pages compila y ejecuta pruebas antes del despliegue. Activar Settings > Pages > Source > GitHub Actions y ejecutar el workflow manualmente si hace falta. El progreso es local al origen del navegador; trasladarlo con un respaldo JSON si se cambia de dominio.

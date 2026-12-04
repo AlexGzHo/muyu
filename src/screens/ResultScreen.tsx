@@ -56,10 +56,10 @@ export default function ResultScreen({
         <header className="result-header">
           <div className="result-sparkles-row" aria-hidden="true">
             <SparkleIcon size={30} />
-            <span className="result-badge-code">{activityInfo?.code || 'MUYU'}</span>
+            <span className="result-badge-code" aria-hidden="true">✦</span>
             <SparkleIcon size={30} />
           </div>
-          <h1 className="result-title">¡Bien Hecho!</h1>
+          <h1 className="result-title">¡Bien hecho!</h1>
           <p className="result-activity-name">{activityTitle}</p>
         </header>
 
@@ -82,7 +82,7 @@ export default function ResultScreen({
             {result.deltaStars > 0 && (
               <div className="result-record-pill">
                 <SparkleIcon size={20} />
-                <span>¡Nueva mejor marca personal!</span>
+                <span>¡Nuevo récord!</span>
               </div>
             )}
           </section>
@@ -90,7 +90,7 @@ export default function ResultScreen({
           <section className="result-stars-section" aria-label="Partida guardada completada">
             <div className="result-legacy-pill">
               <SparkleIcon size={24} />
-              <span>¡Actividad superada con éxito!</span>
+              <span>¡Lo lograste!</span>
             </div>
           </section>
         )}
@@ -107,7 +107,7 @@ export default function ResultScreen({
         </section>
 
         {/* Recompensas reales obtenidas (1 fruta real + puntos reales) */}
-        <section className="result-rewards-grid" aria-label="Recompensas obtenidas">
+        <section className="result-rewards-grid" data-count={result && result.growthEarned > 0 ? 3 : 2} aria-label="Recompensas obtenidas">
           {/* 1 Fruta real ganada */}
           <div className="result-reward-pill reward-fruit">
             <div className="reward-icon-wrap">
@@ -115,7 +115,7 @@ export default function ResultScreen({
             </div>
             <div className="reward-text-col">
               <span className="reward-val">+1 Fruta</span>
-              <span className="reward-desc">Fruta para alimentar</span>
+              <span className="reward-desc">Para tu amigo</span>
             </div>
           </div>
 
@@ -143,8 +143,8 @@ export default function ResultScreen({
                 <SproutStageIcon size={34} active={true} />
               </div>
               <div className="reward-text-col">
-                <span className="reward-val">+{result.growthEarned} Crecimiento</span>
-                <span className="reward-desc">¡Nuevo aprendizaje!</span>
+                <span className="reward-val">+{result.growthEarned}</span>
+                <span className="reward-desc">Crecimiento</span>
               </div>
             </div>
           )}
@@ -159,7 +159,7 @@ export default function ResultScreen({
             aria-label="Repetir esta actividad con un nuevo desafío"
           >
             <RepeatIcon size={38} />
-            <span className="btn-result-text">REPETIR</span>
+            <span className="btn-result-text">Otra vez</span>
           </button>
 
           <button
@@ -169,7 +169,7 @@ export default function ResultScreen({
             aria-label="Volver al bosque con tu mascota"
           >
             <TreeIcon size={38} />
-            <span className="btn-result-text">BOSQUE</span>
+            <span className="btn-result-text">Bosque</span>
           </button>
         </nav>
       </div>

@@ -356,7 +356,7 @@ export default function ShadowsGame({
 
       {/* Banner de instrucción */}
       <div className="game-instruction-banner">
-        <p className="instruction-text">{roundData.promptText}</p>
+        <p className="instruction-text" aria-label={roundData.promptText}>Une las sombras</p>
       </div>
 
       {/* Fila de siluetas / sombras superiores accesibles como botones */}

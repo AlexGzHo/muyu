@@ -379,7 +379,7 @@ export default function PlantGame({
 
       {/* Banner de instrucción */}
       <div className="game-instruction-banner">
-        <p className="instruction-text">{currentRound.instructionText}</p>
+        <p className="instruction-text" aria-label={currentRound.instructionText}>Cuida la planta</p>
       </div>
 
       {!completed ? (

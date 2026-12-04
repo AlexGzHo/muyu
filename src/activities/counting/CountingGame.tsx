@@ -351,7 +351,7 @@ export default function CountingGame({
 
       {/* Banner de instrucción */}
       <div className="game-instruction-banner">
-        <p className="instruction-text">{promptText}</p>
+        <p className="instruction-text" aria-label={promptText}>{promptText.replace("Lleva ", "").replace(" a la canasta", "")} a la canasta</p>
       </div>
 
       {!completed ? (

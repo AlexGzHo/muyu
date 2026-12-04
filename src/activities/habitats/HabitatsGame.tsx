@@ -320,7 +320,7 @@ export default function HabitatsGame({
 
       {/* Banner de instrucción */}
       <div className="game-instruction-banner">
-        <p className="instruction-text">{roundData.promptText}</p>
+        <p className="instruction-text" aria-label={roundData.promptText}>A su hogar</p>
       </div>
 
       {/* Zonas de hábitats */}

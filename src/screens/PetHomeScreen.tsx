@@ -533,14 +533,14 @@ export default function PetHomeScreen({
           onKeyDown={handleFoodKeyDown}
           role="button"
           tabIndex={0}
-          aria-label={`Cuidar: tienes ${pet.foodCount} frutas. Arrastra o toca para alimentar a ${pet.name}.`}
+          aria-label={`Alimentar: tienes ${pet.foodCount} frutas. Arrastra o toca para alimentar a ${pet.name}.`}
         >
           <div className="hub-card-icon-wrap">
             <FoodFruitIcon size={44} />
           </div>
           <div className="hub-card-text">
-            <span className="hub-card-title">CUIDAR</span>
-            <span className="hub-card-count">{pet.foodCount} {pet.foodCount === 1 ? 'fruta' : 'frutas'}</span>
+            <span className="hub-card-title">Alimentar</span>
+            <span className="hub-card-count">×{pet.foodCount}</span>
           </div>
         </div>
 
@@ -555,8 +555,8 @@ export default function PetHomeScreen({
             <PlayIcon size={46} />
           </div>
           <div className="hub-card-text">
-            <span className="hub-card-title play-title">JUGAR</span>
-            <span className="hub-card-sub">7 actividades</span>
+            <span className="hub-card-title play-title">Jugar</span>
+            
           </div>
         </button>
 
@@ -571,8 +571,8 @@ export default function PetHomeScreen({
             <AlbumIcon size={40} />
           </div>
           <div className="hub-card-text">
-            <span className="hub-card-title">ÁLBUM</span>
-            <span className="hub-card-sub">Logros y etapas</span>
+            <span className="hub-card-title">Álbum</span>
+            
           </div>
         </button>
 
@@ -587,8 +587,8 @@ export default function PetHomeScreen({
             <ShopIcon size={40} />
           </div>
           <div className="hub-card-text">
-            <span className="hub-card-title">TIENDA</span>
-            <span className="hub-card-sub">Accesorios</span>
+            <span className="hub-card-title">Tienda</span>
+            
           </div>
         </button>
       </nav>

@@ -419,7 +419,7 @@ export default function StoriesGame({
       {/* Banner de instrucción con título de la historia */}
       <div className="game-instruction-banner">
         <p className="instruction-text">
-          {roundData.storyTitle}: Ordena los momentos del cuento
+          Ordena el cuento
         </p>
       </div>
 

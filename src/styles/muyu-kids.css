@@ -1,0 +1,73 @@
+/* Child-first layout. Measurements are CSS px; never shrink controls with the canvas. */
+:root{--kid-touch:48px;--kid-gap:clamp(8px,2.5vw,16px);--kid-edge:clamp(10px,3vw,24px)}
+.activity-screen .game-nav-bar .btn-round-nav{min-width:48px;min-height:48px}
+.activity-screen .game-instruction-banner{position:relative;width:min(100%,560px);margin:0 auto;padding:10px 22px;background:#f1dfa7;border:0;border-radius:35% 22% 29% 24% / 16% 17% 16% 17%;box-shadow:0 3px 0 #b29a62;text-align:center;color:#304d35}
+.activity-screen .game-instruction-banner:before,.activity-screen .game-instruction-banner:after{content:"";position:absolute;pointer-events:none;width:20px;height:10px;background:#71995a;border-radius:100% 0 100% 0;top:-3px}
+.activity-screen .game-instruction-banner:before{left:12px;transform:rotate(18deg)}.activity-screen .game-instruction-banner:after{right:12px;transform:rotate(150deg)}
+.activity-screen .instruction-text,.activity-screen .listening-prompt-text{margin:0;font-size:clamp(1.08rem,5vw,1.55rem);line-height:1.2;font-weight:900;text-align:center}
+.activity-screen .listening-speech-bubble-btn{justify-content:center}
+.activity-screen .visual-fallback-banner{background:none;border:0;box-shadow:none;padding:4px;margin:0}
+.activity-screen .visual-hint-pill{background:none;border:0;font-size:.85rem}
+.activity-screen .pattern-track{background:#ddbd88;border:0;box-shadow:inset 0 -5px #b99461;border-radius:45% 36% 43% 35% / 20% 23% 20% 23%}
+.activity-screen .pattern-slot{border-radius:45% 48% 40% 43%;background:#f5e4ba;border:2px solid #b49a67;min-width:48px;min-height:48px}
+.activity-screen .slot-missing{background:#e6d3a1;border:2px dashed #8a7147}
+.activity-screen .plant-tools-shelf,.activity-screen .pattern-options-container,.activity-screen .unplaced-animals-tray,.activity-screen .story-tray-container,.activity-screen .shadows-pieces-tray{border:0;box-shadow:none;background:#e6d7aa;border-radius:12% 20% 12% 20% / 18% 17% 18% 17%}
+.activity-screen .tool-option-card,.activity-screen .pattern-option-btn,.activity-screen .animal-token-btn,.activity-screen .shape-piece-btn{border:1px solid #a9a879;background:#f4e7c2;border-radius:44% 40% 44% 40%;box-shadow:0 3px 0 #b7ac79;min-width:48px;min-height:48px}
+.activity-screen .habitat-zone-card{background:transparent;border:0;box-shadow:none;border-radius:46% 42% 18% 16%;min-width:0}
+.activity-screen .habitat-backdrop-wrap{overflow:hidden;border-radius:45% 44% 18% 18%;box-shadow:0 3px 0 #a6b48b}
+.activity-screen .story-slot-card{background:#efe4c2;border:2px dashed #aa986e;border-radius:32% 23% 30% 20%;box-shadow:none;min-width:48px;min-height:48px}
+.activity-screen .story-tray-item-btn{background:transparent;border:0;box-shadow:none;border-radius:20px}
+.activity-screen .shadow-target-card{background:#dce6cf;border:2px dashed #93ac8a;border-radius:45% 43% 42% 44%;box-shadow:none;min-width:48px;min-height:48px}
+.activity-screen .tools-shelf-hint,.activity-screen .source-tap-hint,.activity-screen .tray-instruction-hint,.activity-screen .options-hint-text{font-size:clamp(.8rem,3vw,.95rem)}
+/* Listening is a continuous illustrated grove: no repeated rectangular answer cards. */
+.listening-game-screen .listening-game-play-area{padding:0;width:min(100%,650px);gap:0}
+.listening-game-screen .search-grove{position:relative;display:block;width:100%;max-width:650px;height:clamp(235px,52dvh,510px);padding:0;border-radius:25px 24px 18px 18px;isolation:isolate;overflow:hidden;background:#d3e3b5}
+.search-grove-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.listening-game-screen .search-grove .listening-option-card{position:absolute;display:flex;align-items:center;justify-content:center;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(80px,28vw,160px);height:clamp(80px,25vw,145px);max-width:42%;min-width:48px;min-height:48px;aspect-ratio:auto;border:0;background:transparent;box-shadow:none;border-radius:50%;padding:4px;animation:none!important;overflow:visible}
+.search-grove .listening-option-card:nth-of-type(1){--x:27%;--y:29%}.search-grove .listening-option-card:nth-of-type(2){--x:74%;--y:42%}.search-grove .listening-option-card:nth-of-type(3){--x:26%;--y:76%}.search-grove .listening-option-card:nth-of-type(4){--x:75%;--y:81%}
+.search-grove[data-round="1"] .listening-option-card:nth-of-type(1){--x:73%;--y:25%}.search-grove[data-round="1"] .listening-option-card:nth-of-type(2){--x:25%;--y:39%}.search-grove[data-round="1"] .listening-option-card:nth-of-type(3){--x:74%;--y:73%}.search-grove[data-round="1"] .listening-option-card:nth-of-type(4){--x:25%;--y:79%}
+.search-grove[data-round="2"] .listening-option-card:nth-of-type(1){--x:28%;--y:69%}.search-grove[data-round="2"] .listening-option-card:nth-of-type(2){--x:72%;--y:25%}.search-grove[data-round="2"] .listening-option-card:nth-of-type(3){--x:27%;--y:24%}.search-grove[data-round="2"] .listening-option-card:nth-of-type(4){--x:75%;--y:75%}
+.listening-game-screen .search-grove .listening-option-card>svg{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;filter:drop-shadow(0 4px 2px #38582c38)}
+.listening-game-screen .search-grove .listening-card-hinted{background:#fbe5a350;outline:3px dashed #906d29;outline-offset:0;box-shadow:none!important}
+.listening-game-screen .search-grove .listening-card-success{background:#d9ec8a;outline:4px solid #4a874d;box-shadow:none!important}
+.listening-game-screen .search-grove .listening-card-retry{outline:2px dashed #b8a35c;box-shadow:none!important}
+.search-grove .listening-card-hint-badge{top:0;right:0}
+/* The four main actions communicate with pictures first. */
+.forest-screen .forest-action-areas{gap:var(--kid-gap)}
+.forest-screen .forest-action-areas .hub-action-card{min-height:64px;min-width:0;gap:7px;padding:8px;border-radius:17px}
+.forest-screen .hub-card-title{font-size:clamp(.85rem,3.8vw,1.1rem);white-space:normal;overflow-wrap:normal}
+.forest-screen .hub-card-icon-wrap{flex:0 0 40px}.forest-screen .hub-card-count{font-size:.95rem;font-weight:900}
+/* One open celebration, with equal-width reward tokens instead of a stack of cards. */
+.result-screen{min-height:100vh;min-height:100dvh;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(var(--kid-edge),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(var(--kid-edge),env(safe-area-inset-left));gap:0}
+.result-screen .result-card-container{width:min(100%,660px);max-width:660px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:clamp(5px,1.2dvh,14px);padding:clamp(8px,2vw,18px);border:0;border-radius:25px;background:#fff3ccda;box-shadow:none;backdrop-filter:none;box-sizing:border-box}
+.result-screen .result-header{gap:2px;width:100%;min-width:0}
+.result-screen .result-sparkles-row{display:none}
+.result-screen .result-title{font-size:clamp(1.65rem,6.7vw,2.75rem);margin:0;line-height:1.1}
+.result-screen .result-activity-name{font-size:clamp(.85rem,3.2vw,1.05rem);margin:0;line-height:1.2;overflow-wrap:anywhere}
+.result-screen .result-stars-section{margin:0;gap:2px}
+.result-screen .result-stars-row{gap:4px;margin:0}
+.result-screen .result-star-wrapper svg{width:clamp(35px,12vw,60px);height:auto}
+.result-screen .result-record-pill,.result-screen .result-legacy-pill{font-size:.8rem;line-height:1.15;padding:3px 8px;margin:0}
+.result-screen .result-pet-stage{width:100%;margin:0;min-height:0;max-height:25dvh}
+.result-screen .result-pet-stage svg[data-pet]{width:clamp(105px,40vw,210px);height:auto;max-height:25dvh}
+.result-screen .result-rewards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(5px,1.7vw,12px);width:100%;margin:0}
+.result-screen .result-rewards-grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-screen .result-reward-pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;max-width:none;margin:0;padding:6px 3px;border:0;border-radius:42% 36% 35% 40% / 18% 18% 18% 18%;background:#f3de9e;box-shadow:0 3px 0 #b9a26c}
+.result-screen .reward-growth{background:#d3e3ac}.result-screen .reward-score{background:#f4e6b6}
+.result-screen .reward-icon-wrap{width:auto;height:auto;min-height:0;flex:none;background:none}
+.result-screen .reward-icon-wrap svg{width:clamp(28px,9vw,44px);height:auto}
+.result-screen .reward-text-col{align-items:center;text-align:center;width:100%;min-width:0}
+.result-screen .reward-val{font-size:clamp(.9rem,4vw,1.3rem);white-space:normal;overflow-wrap:anywhere;line-height:1.12}
+.result-screen .reward-desc{font-size:clamp(.67rem,2.6vw,.9rem);line-height:1.15;overflow-wrap:anywhere}
+.result-screen .result-actions-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%;margin:4px 0 0}
+.result-screen .btn-result-action{width:100%;min-width:0;min-height:56px;height:auto;padding:8px 5px;gap:5px;border-radius:15px;letter-spacing:0;font-size:clamp(.85rem,3.6vw,1.2rem)}
+.result-screen .btn-result-action svg{width:clamp(24px,8vw,37px);height:auto;flex:none}
+.result-screen .btn-result-text{white-space:normal;line-height:1.1}
+@media(max-width:360px){.forest-screen .forest-action-areas .hub-action-card{padding:6px;gap:4px}.forest-screen .hub-card-icon-wrap{flex-basis:34px;width:34px}.forest-screen .hub-card-icon-wrap svg{width:32px;height:32px}}
+@media(max-height:650px) and (max-width:600px){.result-screen .result-card-container{gap:5px;padding:8px}.result-screen .result-pet-stage svg[data-pet]{max-height:21dvh}.result-screen .result-reward-pill{padding:4px 2px}.result-screen .result-star-wrapper svg{width:38px}.listening-game-screen .search-grove{height:clamp(220px,50dvh,300px)}.listening-game-screen .search-grove .listening-option-card{width:clamp(72px,25vw,100px);height:clamp(68px,22vw,92px)}}
+@media(orientation:landscape) and (max-height:550px){
+.result-screen .result-card-container{grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);max-width:850px;gap:5px 14px;padding:8px;align-items:center}
+.result-screen .result-header{grid-column:1/-1}.result-screen .result-stars-section{grid-column:2;grid-row:2}.result-screen .result-pet-stage{grid-column:1;grid-row:2/4;max-height:47dvh}.result-screen .result-pet-stage svg[data-pet]{max-height:45dvh;width:100%;max-width:210px}.result-screen .result-rewards-grid{grid-column:2;grid-row:3}.result-screen .result-actions-nav{grid-column:1/-1;grid-row:4}.result-screen .result-star-wrapper svg{width:32px}.result-screen .result-reward-pill{padding:3px}.result-screen .btn-result-action{min-height:48px}
+.listening-game-screen .search-grove{height:clamp(180px,55dvh,280px)}.listening-game-screen .search-grove .listening-option-card{width:clamp(70px,17vw,100px);height:clamp(60px,20dvh,85px)}
+}
+@media(prefers-reduced-motion:reduce){.result-screen *,.search-grove *{animation:none!important;transition:none!important}}

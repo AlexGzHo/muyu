@@ -3,6 +3,7 @@ import type { ActiveMatch, DifficultyLevel } from '../../game/types'
 import { generateListeningRound } from '../../game/activitiesModel'
 import { BackIcon, SoundOnIcon, SparkleIcon, FoodFruitIcon } from '../../components/svg/Icons'
 import { ListeningItemIcon, type ListeningItemId } from '../../components/svg/GameIllustrations'
+import { PetRenderer } from '../../components/svg/PetIllustrations'
 import { ActivityLandscape } from '../../components/svg/Scenery'
 import { soundManager } from '../../audio/soundManager'
 
@@ -14,6 +15,25 @@ interface ListeningGameProps {
   onComplete: (activityId: string, matchId: string) => void
   onRestart?: () => void
   onExit: () => void
+}
+
+function SearchObject({ id }: { id: ListeningItemId }) {
+  return id==='monkey'||id==='turtle'||id==='toucan'
+    ? <PetRenderer id={id} stage="sprout" size={150}/>
+    : <ListeningItemIcon id={id} size={120}/>
+}
+
+function SearchGrove() {
+  return <svg className="search-grove-art" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H400V74Q354 45 301 73Q260 42 211 64Q157 39 110 72Q52 42 0 84Z" fill="#79a267"/>
+    <path d="M0 111Q54 83 110 115T220 106T400 103V420H0Z" fill="#d0e1a9"/>
+    <path d="M0 285Q72 242 141 281T280 269T400 260V420H0Z" fill="#b5ca86"/>
+    <path d="M39 0Q55 90 43 172L12 225L0 203V0ZM359 0Q345 113 360 172L390 220H400V0Z" fill="#9b7850"/>
+    <path d="M0 113Q65 78 125 115M400 164Q337 117 289 145" fill="none" stroke="#9b7850" strokeWidth="13" strokeLinecap="round"/>
+    <g fill="#729c56"><path d="M0 105Q58 59 97 99Q43 134 0 105Z"/><path d="M400 148Q343 91 304 138Q352 174 400 148Z"/><path d="M0 420V319Q39 288 59 355Q88 313 118 345L94 420Z"/><path d="M400 420V308Q355 295 340 357Q307 305 282 346L309 420Z"/></g>
+    <g fill="#e9c977"><circle cx="68" cy="72" r="5"/><circle cx="326" cy="95" r="6"/><circle cx="32" cy="285" r="4"/><circle cx="366" cy="293" r="5"/></g>
+    <path d="M123 403Q178 363 207 318Q234 357 283 403" fill="#e3d5a2" opacity=".7"/>
+  </svg>
 }
 
 const ITEM_NAMES_ES: Record<string, string> = {
@@ -205,7 +225,7 @@ export default function ListeningGame({
             aria-label={`Reproducir audio: ${currentRound.spokenPrompt}`}
           >
             <SoundOnIcon size={32} />
-            <span className="listening-prompt-text">{currentRound.spokenPrompt}</span>
+            <span className="listening-prompt-text">Busca {currentRound.targetName.toLowerCase()}</span>
           </button>
         </div>
 
@@ -216,7 +236,7 @@ export default function ListeningGame({
                 <ListeningItemIcon id={currentRound.targetId} size={44} />
               </div>
               <div className="visual-hint-text-wrap">
-                <span className="visual-hint-pill">Pista: {currentRound.visualHint}</span>
+                <span className="visual-hint-pill">Mira la pista</span>
               </div>
             </div>
           </div>
@@ -225,8 +245,8 @@ export default function ListeningGame({
 
       {!completed ? (
         <div className="listening-game-play-area">
-          <p className="listening-action-hint">Toca la figura correcta:</p>
-          <div className="listening-options-grid">
+          <div className="listening-options-grid search-grove" data-count={currentRound.options.length} data-round={roundIndex} aria-label="Explora el bosque">
+            <SearchGrove />
             {currentRound.options.map((optionId) => {
               const isSuccess = feedback?.id === optionId && feedback.state === 'success'
               const isRetry = feedback?.id === optionId && feedback.state === 'retry'
@@ -249,7 +269,7 @@ export default function ListeningGame({
                       <SparkleIcon size={20} />
                     </span>
                   )}
-                  <ListeningItemIcon id={optionId} size={100} />
+                  <SearchObject id={optionId} />
                 </button>
               )
             })}

@@ -297,7 +297,7 @@ export default function PatternsGame({
 
       {/* Título e instrucción pictográfica */}
       <div className="game-instruction-banner">
-        <p className="instruction-text">{roundData.promptText}</p>
+        <p className="instruction-text" aria-label={roundData.promptText}>¿Qué sigue?</p>
       </div>
 
       {/* Camino de secuencia visual */}

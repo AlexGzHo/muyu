@@ -49,7 +49,7 @@ try{
       assert.ok(old.count>200,'Phaser did not paint the pet')
       await page.screenshot({path:'screenshots-v4/growth/'+id+'-'+stages[idx]+'.png'})
       shots.add(old.hash)
-      await page.getByRole('button',{name:/Cuidar: tienes/}).click()
+      await page.getByRole('button',{name:/Alimentar: tienes/}).click()
       await page.locator('.interactive-pet-wrapper').click()
       const dialog=page.locator('.evolution-modal-backdrop')
       await dialog.waitFor()

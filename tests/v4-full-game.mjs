@@ -64,7 +64,22 @@ try{
       assert.equal(after.pets.monkey.foodCount,before.pets.monkey.foodCount+1,id+' '+level+' fruit')
       assert.equal(after.pets.monkey.bestStars[id+'_'+level],3,id+' '+level+' stars')
       assert.equal(after.activeMatch.rewarded,true)
-      if(id==='plant')await page.screenshot({path:'screenshots-v4/result-'+level+'.png',fullPage:true})
+      // Verify both final actions, reward tokens and no horizontal clipping at each screen size.
+      if(id==='plant'){
+        for(const [width,height] of [[320,568],[360,640],[390,844],[412,915],[568,320],[640,360],[768,1024],[1024,768],[1366,768]]){
+          await page.setViewportSize({width,height})
+          await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1)
+          const layout=await page.evaluate(()=>{
+            const visible=(el)=>{const r=el.getBoundingClientRect();return r.width>=48&&r.height>=48&&r.x>=-1&&r.right<=innerWidth+1&&r.y>=-1&&r.bottom<=innerHeight+1}
+            const actions=[...document.querySelectorAll('.result-actions-nav button')]
+            const rewards=[...document.querySelectorAll('.result-reward-pill')]
+            return {actions:actions.length===2&&actions.every(visible),rewards:rewards.every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.x>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&el.scrollWidth<=el.clientWidth+1})}
+          })
+          assert.ok(layout.actions&&layout.rewards,'Result layout '+width+'x'+height+' '+JSON.stringify(layout))
+          await page.screenshot({path:'screenshots-v4/result-'+level+'-'+width+'x'+height+'.png',fullPage:true})
+        }
+        await page.setViewportSize({width:390,height:844})
+      }
       await button('Volver al bosque con tu mascota').click()
       console.log('Completed '+id+' / '+level+' / 3 rounds / 3 stars')
     }
@@ -75,7 +90,7 @@ try{
   const initial=(await read()).pets.monkey.totalFeedings
   for(let i=0;i<6;i++){
     const previousStage=(await read()).pets.monkey.stage
-    await page.getByRole('button',{name:/Cuidar: tienes/}).click()
+    await page.getByRole('button',{name:/Alimentar: tienes/}).click()
     await page.locator('.interactive-pet-wrapper').click()
     await page.waitForFunction(n=>JSON.parse(localStorage.getItem('muyu_game_save_v2')).pets.monkey.totalFeedings===n,initial+i+1)
     const evo=page.locator('.evolution-modal-backdrop')

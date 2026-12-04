@@ -1,6 +1,22 @@
-# Muyu: Crece Conmigo — MVP 1.0
+# Muyu: Crece Conmigo
 
-Aplicación web interactiva infantil para niñas y niños de 3 a 5 años desarrollada con React 19, TypeScript y Vite.
+**Emprendimiento tecnológico y educativo de Moyobamba, San Martín, Perú.**
+
+Muyu es un videojuego educativo desarrollado para niñas y niños de 3 a 5 años de Moyobamba. Su propuesta combina aprendizaje, juego y cuidado de mascotas virtuales, con escenarios y personajes inspirados en la biodiversidad amazónica.
+
+Los niños pueden explorar siete actividades interactivas, ganar frutas y acompañar el crecimiento de sus mascotas. La experiencia utiliza indicaciones visuales, narración en español y controles adaptados a la primera infancia.
+
+**[Jugar Muyu](https://alexgzho.github.io/muyu/)**
+
+### Modelo de emprendimiento
+
+- **Muyu gratuito:** tres mascotas, siete actividades, álbum, recompensas y crecimiento individual.
+- **Muyu Premium (próximamente):** nuevas mascotas amazónicas, más lecciones y aventuras educativas, y accesorios adicionales.
+- **Precio mensual previsto:** S/ 9.90. La suscripción aún no está disponible; actualmente no se realizan cobros ni se restringen las actividades existentes. La propuesta se presenta exclusivamente en la zona de adultos.
+
+### Tecnología
+
+React, TypeScript, Vite, Phaser 3 (renderizado 2D), ilustraciones SVG originales, audio neuronal pregrabado con Kokoro y almacenamiento local. Aplicación web progresiva (PWA) con funcionamiento sin conexión.
 
 ---
 
@@ -39,11 +55,11 @@ C:\Proyectos\Muyu\
 │   ├── agent-reports/       # Reportes por fase de auditoría técnica
 │   └── THIRD_PARTY.md       # Licencias y componentes reutilizados
 ├── src/
-│   ├── activities/          # Minijuegos: Conteo, Planta y Escucha
-│   ├── audio/               # Síntesis Web Audio y SpeechSynthesis
+│   ├── activities/          # Siete minijuegos educativos
+│   ├── audio/               # Web Audio, locuciones neuronales y voz alternativa
 │   ├── components/          # Ilustraciones SVG originales y modales
 │   ├── game/                # Reglas puras, tipos y persistencia localStorage
-│   ├── screens/             # Pantallas: Bienvenida, Selector y Hogar
+│   ├── screens/             # Pantallas de bienvenida, bosque, actividades, álbum y tienda
 │   └── styles/              # Variables CSS y tokens de diseño infantil
 ├── tests/
 │   └── rules.test.ts        # Suite de pruebas unitarias deterministas

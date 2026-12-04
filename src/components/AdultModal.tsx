@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import LocalSavePanel from './LocalSavePanel'
+import PremiumPreview from './PremiumPreview'
 import type { DifficultyLevel, PetProgress } from '../game/types'
 import { getPedagogicalRecommendation } from '../game/rules'
 import { SoundOnIcon, SoundOffIcon, SparkleIcon, CloseIcon } from './svg/Icons'
@@ -103,6 +104,7 @@ export default function AdultModal({
         </header>
 
         <div className="modal-body">
+          <PremiumPreview />
           {/* Tarjeta de recomendación pedagógica basada en desempeño real */}
           {activePet && recommendation && (
             <div className="recommendation-card" role="region" aria-label="Recomendación pedagógica">

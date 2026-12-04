@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
+import { mkdir } from 'node:fs/promises'
 
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' })
 const url = 'http://127.0.0.1:4173' + (process.env.MUYU_BASE || '/')
@@ -80,6 +81,31 @@ try {
   assert.equal((await read()).pets.turtle.purchasedAccessories.length, 0)
   await button('Volver al bosque').click()
   await button('Ajustes para adultos').click()
+  await mkdir('screenshots-premium',{recursive:true})
+  const beforePremium = await read()
+  const preview = page.getByRole('region',{name:'Muyu Premium'})
+  const premium = preview.getByRole('button',{name:/Muyu Premium/})
+  assert.equal(await premium.getAttribute('aria-expanded'),'false')
+  await premium.click()
+  assert.equal(await premium.getAttribute('aria-expanded'),'true')
+  assert.ok(await preview.getByText('9.90',{exact:true}).isVisible())
+  assert.ok(await preview.getByText(/Todavía no se realizan cobros/).isVisible())
+  assert.equal(await preview.getByRole('button').count(),1)
+  for (const [width,height] of [[320,568],[390,844],[568,320],[768,1024],[1280,800]]) {
+    await page.setViewportSize({width,height})
+    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1)
+    const fits=await preview.evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return r.left>=-1&&r.right<=innerWidth+1&&el.scrollWidth<=el.clientWidth+1
+    })
+    assert.ok(fits,'Premium preview overflows '+width+'x'+height)
+    await page.locator('.premium-price').scrollIntoViewIfNeeded()
+    await page.screenshot({path:'screenshots-premium/premium-'+width+'x'+height+'.png'})
+  }
+  await page.setViewportSize({width:360,height:740})
+  await premium.click()
+  assert.equal(await premium.getAttribute('aria-expanded'),'false')
+  assert.deepEqual(await read(),beforePremium)
   const dl = page.waitForEvent('download')
   await button('Descargar respaldo').click()
   assert.equal((await dl).suggestedFilename(), 'muyu-partida.json')

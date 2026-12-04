@@ -74,15 +74,18 @@ try{
   // Feed enough times to confirm growth on the actual interface, not by altering the saved state.
   const initial=(await read()).pets.monkey.totalFeedings
   for(let i=0;i<6;i++){
+    const previousStage=(await read()).pets.monkey.stage
     await page.getByRole('button',{name:/Cuidar: tienes/}).click()
     await page.locator('.interactive-pet-wrapper').click()
     await page.waitForFunction(n=>JSON.parse(localStorage.getItem('muyu_game_save_v2')).pets.monkey.totalFeedings===n,initial+i+1)
     const evo=page.locator('.evolution-modal-backdrop')
-    if(await evo.count()){
-      const close=evo.getByRole('button').last()
-      await close.click()
+    if((await read()).pets.monkey.stage!==previousStage){
+      await evo.waitFor({state:'visible',timeout:10000})
+      await page.screenshot({path:'screenshots-v4/evolution-'+(await read()).pets.monkey.stage+'.png',fullPage:true})
+      await evo.getByRole('button',{name:'¡Qué alegría!'}).click()
+      await evo.waitFor({state:'hidden'})
     }
-    await delay(850)
+    await delay(1000)
   }
   assert.ok((await read()).pets.monkey.stage!=='baby')
   await page.reload()

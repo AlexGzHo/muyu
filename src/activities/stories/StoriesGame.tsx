@@ -67,6 +67,7 @@ export default function StoriesGame({
 
   const isProcessingRef = useRef(false)
   const timersRef = useRef<number[]>([])
+  const mountedRef = useRef(false)
   const slotRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   // Gestos y arrastre (protocolo HabitatsGame)
@@ -86,7 +87,9 @@ export default function StoriesGame({
 
   useEffect(() => {
     const timers = timersRef.current
+    mountedRef.current = true
     return () => {
+      mountedRef.current = false
       timers.forEach((t) => clearTimeout(t))
     }
   }, [])
@@ -182,9 +185,10 @@ export default function StoriesGame({
 
         // Narrar la secuencia ordenada al niño
         const storyStoryNarrative = nextSlots.map((c) => c!.description).join('. ')
-        soundManager.speakSpanish(storyStoryNarrative, soundEnabled)
-
-        safeSetTimeout(() => {
+        const narration = soundManager.speakSpanish(storyStoryNarrative, soundEnabled)
+        const delay = new Promise<void>(resolve => safeSetTimeout(resolve, 2200))
+        void Promise.all([narration, delay]).then(() => {
+          if (!mountedRef.current) return
           if (roundIndex < 2) {
             const nextR = roundIndex + 1
             const nextRoundData = generateStoriesRound(matchId, nextR, difficulty)
@@ -200,7 +204,7 @@ export default function StoriesGame({
             onComplete('stories', matchId)
             isProcessingRef.current = false
           }
-        }, 2200)
+        })
       } else {
         const nextErrors = errorsCount + 1
         setErrorsCount(nextErrors)

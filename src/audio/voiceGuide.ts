@@ -7,6 +7,8 @@ export class VoiceGuide {
   private generation=0
   private buffers=new Map<string,AudioBuffer>()
   private utterance:SpeechSynthesisUtterance|null=null
+  private finish:(()=>void)|null=null
+  private timeout:number|undefined
   constructor(){
     if(typeof window==='undefined')return
     const unlock=()=>{
@@ -16,6 +18,7 @@ export class VoiceGuide {
     }
     window.addEventListener('pointerdown',unlock,{passive:true})
     window.addEventListener('keydown',unlock)
+    window.addEventListener('click',unlock,{passive:true})
     void this.index()
   }
   private context(){
@@ -36,6 +39,7 @@ export class VoiceGuide {
   }
   cancel(){
     this.generation++
+    this.settle()
     if(this.current){try{this.current.stop()}catch{/* finished */}this.current=null}
     this.utterance=null
     try{window.speechSynthesis?.cancel()}catch{/* optional */}
@@ -55,8 +59,16 @@ export class VoiceGuide {
   supported(){
     return typeof window!=='undefined'&&('speechSynthesis' in window||'AudioContext' in window||'webkitAudioContext' in window)
   }
+  private settle(){
+    if(this.timeout!==undefined)window.clearTimeout(this.timeout)
+    this.timeout=undefined
+    const finish=this.finish
+    this.finish=null
+    finish?.()
+  }
   private fallback(text:string,id:number){
-    if(id!==this.generation||typeof SpeechSynthesisUtterance==='undefined')return
+    if(id!==this.generation)return
+    if(typeof SpeechSynthesisUtterance==='undefined'){this.settle();return}
     try{
       const utterance=new SpeechSynthesisUtterance(text)
       const voice=this.spanishVoice()
@@ -66,15 +78,18 @@ export class VoiceGuide {
       utterance.pitch=1
       utterance.volume=.95
       this.utterance=utterance
-      utterance.onend=()=>{if(this.utterance===utterance)this.utterance=null}
+      utterance.onend=utterance.onerror=()=>{if(this.utterance===utterance){this.utterance=null;if(id===this.generation)this.settle()}}
       window.speechSynthesis.speak(utterance)
-    }catch{/* speech is optional */}
+    }catch{if(id===this.generation)this.settle()}
   }
   speak(text:string,enabled=true){
     this.cancel()
-    if(!enabled||!text.trim())return
+    if(!enabled||!text.trim())return Promise.resolve()
     const id=this.generation
+    const done=new Promise<void>(resolve=>{this.finish=resolve})
+    this.timeout=window.setTimeout(()=>{if(id===this.generation)this.cancel()},22000)
     void this.play(text,id)
+    return done
   }
   private async play(text:string,id:number){
     try{
@@ -99,7 +114,7 @@ export class VoiceGuide {
       const gain=ctx.createGain()
       gain.gain.value=.92
       source.connect(gain);gain.connect(ctx.destination)
-      source.onended=()=>{source.disconnect();gain.disconnect();if(this.current===source)this.current=null}
+      source.onended=()=>{source.disconnect();gain.disconnect();if(this.current===source){this.current=null;if(id===this.generation)this.settle()}}
       this.current=source
       source.start()
     }catch{this.fallback(text,id)}

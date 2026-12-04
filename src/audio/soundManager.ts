@@ -110,6 +110,6 @@ class SoundManager {
   public getSpanishVoice():SpeechSynthesisVoice|null { return voiceGuide.spanishVoice() }
   public hasVoiceSupport():boolean { return voiceGuide.supported() }
   public hasSpanishVoice():boolean { return this.getSpanishVoice()!==null }
-  public speakSpanish(text:string,enabled=true):void { voiceGuide.speak(text,enabled) }
+  public speakSpanish(text:string,enabled=true):Promise<void> { return voiceGuide.speak(text,enabled) }
 }
 export const soundManager=new SoundManager()

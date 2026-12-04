@@ -287,3 +287,11 @@ button{font-family:var(--font-title);touch-action:manipulation}
 .pet-card-avatar svg{max-height:110px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Final mobile visual QA: override inherited V2 illustration caps. */
+.activity-screen .plant-pot-target svg{max-width:100%!important;max-height:38dvh!important;width:100%;height:clamp(150px,35dvh,330px)}
+.activity-screen .plant-tools-row .tool-option-card svg{max-width:none!important;max-height:none!important}
+.activity-screen .pattern-slot svg{max-width:88%!important;max-height:88%!important}
+.activity-screen .listening-option-card svg{width:clamp(70px,24vw,130px)!important;height:auto!important;max-width:100%!important;max-height:none!important}
+.activity-screen .story-tray-item-btn svg{max-width:100%!important;max-height:clamp(74px,12dvh,110px)!important}
+@media(max-height:650px) and (max-width:600px){.activity-screen .plant-pot-target svg{height:clamp(130px,29dvh,200px);max-height:30dvh!important}.activity-screen .story-tray-item-btn svg{max-height:60px!important}.activity-screen .listening-option-card svg{width:clamp(62px,20vw,95px)!important}}

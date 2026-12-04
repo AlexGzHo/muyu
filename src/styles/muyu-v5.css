@@ -1,0 +1,11 @@
+/* A single native Phaser canvas draws playable artwork above accessible controls. */
+.muyu-engine-host{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden;contain:strict;width:100%;height:100%;height:100dvh}
+.muyu-engine-host canvas{display:block!important;position:absolute;inset:0;pointer-events:none!important;width:100%!important;height:100%!important}
+svg[data-phaser-painted=true]{opacity:0!important}
+.forest-screen .pet-habitat-stage{min-height:clamp(210px,38dvh,420px);background:radial-gradient(ellipse at 50% 83%,#c6ce90 0 36%,#a6bc83 37% 49%,transparent 50%)}
+.forest-screen .interactive-pet-wrapper .muyu-character{width:clamp(225px,72vw,390px);height:auto;max-height:42dvh}
+.forest-screen .hub-action-card{border:2px solid #98794e;box-shadow:0 4px 0 #8a754b;background:#f3dfa9}
+.forest-screen .hub-action-card.play-area-card{background:#367953;border-color:#2b6242;box-shadow:0 4px 0 #245439}
+.forest-screen .hub-card-title{letter-spacing:.02em}
+.forest-screen .growth-tracker-container{background:#faf1d5ee}
+@media(max-height:650px) and (max-width:600px){.forest-screen .pet-habitat-stage{min-height:170px}.forest-screen .interactive-pet-wrapper .muyu-character{max-height:32dvh}}

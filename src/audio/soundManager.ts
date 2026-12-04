@@ -33,7 +33,7 @@ class SoundManager {
       osc.frequency.setValueAtTime(440, ctx.currentTime)
       osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08)
 
-      gain.gain.setValueAtTime(0.12, ctx.currentTime)
+      gain.gain.setValueAtTime(0.075, ctx.currentTime)
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08)
 
       osc.connect(gain)
@@ -59,10 +59,10 @@ class SoundManager {
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
 
-        osc.type = 'triangle'
+        osc.type = 'sine'
         osc.frequency.setValueAtTime(freq, now + idx * 0.08)
 
-        gain.gain.setValueAtTime(0.15, now + idx * 0.08)
+        gain.gain.setValueAtTime(0.085, now + idx * 0.08)
         gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25)
 
         osc.connect(gain)

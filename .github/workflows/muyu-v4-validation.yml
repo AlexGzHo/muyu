@@ -1,0 +1,31 @@
+name: Muyu V4 visual and functional validation
+on:
+  push:
+    branches: [upgrade/muyu-v4-art-mobile]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      MUYU_BASE: /muyu/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.mjs
+      - run: node tests/v4-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: muyu-v4-screenshots
+          path: screenshots-v4

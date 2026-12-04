@@ -411,7 +411,7 @@ export default function PlantGame({
             role="region"
             aria-label={`Maceta en etapa de crecimiento ${plantVisualStage}`}
           >
-            <PlantPotStage stage={plantVisualStage} size={210} />
+            <PlantPotStage stage={plantVisualStage} seeded={roundIndex > 0 || givenItems.length > 0} size={250} />
           </div>
 
           {/* Bandeja de herramientas y distractores */}

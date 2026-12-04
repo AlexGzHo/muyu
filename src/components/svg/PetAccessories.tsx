@@ -860,12 +860,17 @@ export const AccessoryLayer = ({
   petId: PetId
   stage: GrowthStage
 }) => {
-  const transformConfig = WEARABLE_CONFIG[accessoryId]?.[petId]?.[stage] ?? {
-    x: 100,
-    y: 100,
-    scale: 1,
+  const previous = WEARABLE_CONFIG[accessoryId]?.[petId]?.[stage] ?? { x:100, y:100, scale:1 }
+  const isHead = ['orange_cap','explorer_hat','leaf_crown','color_bow'].includes(accessoryId)
+  const isFace = ['round_glasses','star_glasses'].includes(accessoryId)
+  const isBack = ['small_backpack','explorer_backpack','short_cape'].includes(accessoryId)
+  const anchors = {
+    monkey: { head:[100,37,1.15], face:[101,74,1.05], neck:[101,115,.9], back:[101,126,.95] },
+    turtle: { head:[132,42,.85], face:[134,72,.94], neck:[135,111,.8], back:[81,116,.9] },
+    toucan: { head:[88,35,.95], face:[102,73,.82], neck:[99,107,.82], back:[80,119,.85] }
   }
-
+  const [x,y,scale] = anchors[petId][isHead?'head':isFace?'face':isBack?'back':'neck']
+  const transformConfig = { x,y,scale,rotation:previous.rotation }
   const rot = transformConfig.rotation ? ` rotate(${transformConfig.rotation})` : ''
   const transform = `translate(${transformConfig.x}, ${transformConfig.y}) scale(${transformConfig.scale})${rot}`
 

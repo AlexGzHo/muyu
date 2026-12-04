@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import './styles/global.css'
 import './styles/muyu-v3.css'
+import './styles/muyu-v4.css'
 import { claimMission } from './game/missions'
 import { LocalSaveContext } from './game/localSaveContext'
 import type {

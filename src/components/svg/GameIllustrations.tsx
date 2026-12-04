@@ -162,63 +162,25 @@ export const CareTool = ({ size = 80, ...props }: GameSvgProps) => (
   </svg>
 )
 
-export const PlantPotStage = ({
-  stage = 1,
-  size = 200,
-  ...props
-}: GameSvgProps & { stage: 1 | 2 | 3 }) => {
-  return (
-    <svg viewBox="0 0 200 220" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Maceta con tierra */}
-      <path
-        d="M50 140H150L140 205C139 211 133 216 126 216H74C67 216 61 211 60 205L50 140Z"
-        fill="#C97A53"
-      />
-      <rect x="42" y="130" width="116" height="18" rx="6" fill="#9E5434" />
-      {/* Montículo de tierra fértil */}
-      <ellipse cx="100" cy="132" rx="46" ry="10" fill="#583115" />
-
-      {/* Fase 1: Semilla que apenas germina con brote diminuto */}
-      {stage === 1 && (
-        <g>
-          <ellipse cx="100" cy="128" rx="10" ry="7" fill="#8B5A2B" />
-          <path d="M100 125V105" stroke="#489B6E" strokeWidth="5" strokeLinecap="round" />
-          <path d="M100 108C108 104 114 96 112 88C104 88 98 96 100 108Z" fill="#6EC6A0" />
-        </g>
-      )}
-
-      {/* Fase 2: Tallo vigoroso con 4 hojas verdes */}
-      {stage === 2 && (
-        <g>
-          <path d="M100 130V70" stroke="#489B6E" strokeWidth="7" strokeLinecap="round" />
-          <path d="M100 105C118 100 128 85 125 70C110 70 98 85 100 105Z" fill="#6EC6A0" />
-          <path d="M100 90C82 85 72 70 75 55C90 55 102 70 100 90Z" fill="#85DDAF" />
-          <path d="M100 70C108 60 118 55 116 42C106 44 98 55 100 70Z" fill="#6EC6A0" />
-          <path d="M100 70C92 60 82 55 84 42C94 44 102 55 100 70Z" fill="#85DDAF" />
-        </g>
-      )}
-
-      {/* Fase 3: Planta adulta frondosa con gran flor tropical florecida */}
-      {stage === 3 && (
-        <g>
-          <path d="M100 130V55" stroke="#3A8A5F" strokeWidth="8" strokeLinecap="round" />
-          {/* Hojas frondosas */}
-          <path d="M100 110C125 105 138 85 135 68C115 68 100 85 100 110Z" fill="#6EC6A0" />
-          <path d="M100 95C75 90 62 70 65 52C85 52 100 70 100 95Z" fill="#85DDAF" />
-          {/* Flor tropical grande */}
-          <circle cx="100" cy="40" r="13" fill="#FF5964" />
-          <circle cx="85" cy="40" r="11" fill="#FF70A6" />
-          <circle cx="115" cy="40" r="11" fill="#FF70A6" />
-          <circle cx="100" cy="25" r="11" fill="#FF70A6" />
-          <circle cx="100" cy="55" r="11" fill="#FF70A6" />
-          {/* Centro dorado de la flor */}
-          <circle cx="100" cy="40" r="8" fill="#FFD166" />
-          <circle cx="100" cy="40" r="4" fill="#FFA500" />
-        </g>
-      )}
-    </svg>
-  )
-}
+export const PlantPotStage = ({stage=1,size=200,seeded=true,...props}: GameSvgProps & {stage:1|2|3;seeded?:boolean}) => (
+  <svg viewBox="0 0 220 220" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <ellipse cx="110" cy="207" rx="81" ry="8" fill="#395a42" opacity=".17"/>
+    <path d="M43 135H177L164 197Q161 204 150 204H70Q59 204 56 197Z" fill="#c47549" stroke="#79533b" strokeWidth="3" strokeLinejoin="round"/>
+    <path d="M60 152L70 193Q82 198 96 197L90 150Z" fill="#de9968"/>
+    <path d="M63 174Q110 188 157 174" stroke="#f2c58e" strokeWidth="5" strokeLinecap="round" strokeDasharray="9 8"/>
+    <ellipse cx="110" cy="133" rx="73" ry="17" fill="#79503a" stroke="#79533b" strokeWidth="3"/>
+    <ellipse cx="110" cy="131" rx="62" ry="11" fill="#513d2a"/>
+    <g fill="#b08963"><ellipse cx="72" cy="132" rx="5" ry="2"/><ellipse cx="139" cy="136" rx="6" ry="2"/><ellipse cx="123" cy="125" rx="4" ry="2"/></g>
+    <path d="M37 133Q110 154 183 133V146Q110 169 37 146Z" fill="#a65e3d" stroke="#79533b" strokeWidth="3" strokeLinejoin="round"/>
+    {seeded && <g className="muyu-plant-growth">
+      <path d={stage===1?'M110 133Q105 118 110 100':stage===2?'M110 133Q101 91 114 64':'M110 133Q95 94 111 44'} stroke="#396c44" strokeWidth={stage===1?5:7} strokeLinecap="round"/>
+      <path d={stage===1?'M110 111Q85 110 88 91Q107 91 110 111Z':'M109 112Q64 109 67 79Q99 78 109 112Z'} fill="#689c55" stroke="#396c44" strokeWidth="2.5"/>
+      <path d={stage===1?'M109 104Q111 83 132 85Q135 103 109 104Z':'M107 94Q124 56 152 70Q150 98 107 94Z'} fill="#9abd70" stroke="#396c44" strokeWidth="2.5"/>
+      {stage>=2 && <path d="M114 66Q88 52 98 35Q118 42 114 66Z" fill="#689c55" stroke="#396c44" strokeWidth="2.5"/>}
+      {stage===3 && <g transform="translate(111 44)"><path d="M0-8C-40-45-50 10-13 9C-33 45 20 52 15 12C48 29 55-25 15-17C20-52-31-49 0-8Z" fill="#e58a76" stroke="#a95c48" strokeWidth="3"/><circle r="15" fill="#f4c553" stroke="#a8793d" strokeWidth="3"/><circle cx="-5" cy="-4" r="2" fill="#8e6235"/><circle cx="5" cy="3" r="2" fill="#8e6235"/></g>}
+    </g>}
+  </svg>
+)
 
 /* Distractores infantiles para el juego de planta */
 export const ShoeDistractor = ({ size = 70, ...props }: GameSvgProps) => (

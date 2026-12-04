@@ -1,0 +1,46 @@
+name: Muyu demo checkout validation
+on:
+  push:
+    branches: [upgrade/muyu-checkout-demo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      MUYU_BASE: /muyu/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        id: voice
+        with:
+          path: public/voice
+          key: muyu-voice-dora-v1-${{ hashFiles('scripts/generate-voice.py', 'scripts/voice-catalog.mjs', 'src/game/activitiesModel.ts') }}
+      - if: steps.voice.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' soundfile
+          python scripts/generate-voice.py
+      - run: node scripts/check-voice.mjs
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: muyu-checkout-screenshots
+          path: screenshots-premium

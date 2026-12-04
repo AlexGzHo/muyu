@@ -1,10 +1,14 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import CheckoutDemo from './CheckoutDemo'
 import { SparkleIcon, SproutStageIcon, PlayIcon, HeartIcon } from './svg/Icons'
 import { PetRenderer } from './svg/PetIllustrations'
 
 /** A parent-facing concept preview only: no payment, tracking, or entitlement. */
 export default function PremiumPreview() {
   const [expanded, setExpanded] = useState(false)
+  const [checkout, setCheckout] = useState(false)
+  const subscribeRef = useRef<HTMLButtonElement>(null)
+  const closeCheckout = () => { setCheckout(false); requestAnimationFrame(() => subscribeRef.current?.focus()) }
   return (
     <section className="premium-preview" aria-label="Muyu Premium">
       <button
@@ -45,9 +49,10 @@ export default function PremiumPreview() {
           <div className="premium-price">
             <span className="premium-price-label">Suscripción mensual prevista</span>
             <div className="premium-price-value"><span>S/</span> <strong>9.90</strong><small>/ mes</small></div>
-            <span className="premium-coming-soon">Próximamente</span>
+            <button ref={subscribeRef} type="button" className="premium-subscribe" onClick={() => setCheckout(true)}>Suscribirse · demo</button>
           </div>
           <p className="premium-disclaimer">Vista previa del plan. Todavía no se realizan cobros. Las actividades actuales seguirán siendo gratuitas.</p>
+          {checkout && <CheckoutDemo onClose={closeCheckout} />}
         </div>
       )}
     </section>

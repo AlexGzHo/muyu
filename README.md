@@ -12,7 +12,7 @@ Los niños pueden explorar siete actividades interactivas, ganar frutas y acompa
 
 - **Muyu gratuito:** tres mascotas, siete actividades, álbum, recompensas y crecimiento individual.
 - **Muyu Premium (próximamente):** nuevas mascotas amazónicas, más lecciones y aventuras educativas, y accesorios adicionales.
-- **Precio mensual previsto:** S/ 9.90. La suscripción aún no está disponible; actualmente no se realizan cobros ni se restringen las actividades existentes. La propuesta se presenta exclusivamente en la zona de adultos.
+- **Precio mensual previsto:** S/ 9.90. La suscripción aún no está disponible; actualmente no se realizan cobros ni se restringen las actividades existentes. La propuesta se presenta exclusivamente en la zona de adultos. Incluye una pasarela local de demostración con selección de tarjeta o PayPal, resumen del plan y confirmación simulada. No solicita datos bancarios, no conecta con procesadores y no activa suscripciones reales.
 
 ### Tecnología
 

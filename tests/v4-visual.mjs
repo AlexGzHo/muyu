@@ -18,6 +18,9 @@ try{
     page.on('pageerror',e=>errors.push(e.message))
     const button=name=>page.getByRole('button',{name})
     const snap=async name=>{
+      if(['welcome','select','forest','counting','patterns','plant','habitats','listening','stories','shadows'].includes(name)){
+        await page.waitForFunction(()=>document.querySelector('.muyu-engine-host')?.dataset.engine==='phaser' && Number(document.querySelector('.muyu-engine-host')?.dataset.sprites)>0)
+      }
       await page.screenshot({path:root+'/'+width+'-'+name+'.png',fullPage:true})
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+name+' overflow')
       const bad=await page.evaluate(()=>[...document.querySelectorAll('main button:not([disabled]),main [role=button],main [role=tab]')].filter(el=>{
